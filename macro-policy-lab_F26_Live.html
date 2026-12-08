@@ -1485,9 +1485,11 @@ function budgetChanges(now, before){
 function buildStory(a, b){
   if (!a){
     return `<ol>
-      <li><span class="step-tag">Pick your poison</span>Choose a shock or event to hit the economy this year, or pick "no shock" if you think that's how the world works.</li>
-      <li><span class="step-tag">Pull the levers</span>Set fiscal and monetary policy on the left. The Bank of Canada's tools are under Monetary policy; the federal budget is under Fiscal policy.</li>
-      <li><span class="step-tag">Hit Run and live with the consequences</span>Watch your choices ripple through every tab monitoring the economy. Monetary policy works this year, but budgets move at the speed of Parliament: the budget you set now first hits the economy next year. Undo exists for practice; real finance ministers don't get one.</li></ol>`;
+      <li><span class="step-tag">Who sets policy</span>The Bank of Canada sets monetary policy every year. The party in power sets fiscal policy, and power alternates each year between the Prosperity and Prudence parties.</li>
+      <li><span class="step-tag">Pass a budget</span>To pass its budget, the governing party must accept at least one policy change from another party. Parties out of power should decide what they'll demand in return for their support.</li>
+      <li><span class="step-tag">Watch your approval</span>Voters judge the economy every year. If approval falls below 40%, the Populist Party seizes power for one year and sets both fiscal and monetary policy. After that, both main parties get a turn before the Populists can return.</li>
+      <li><span class="step-tag">Organize your group</span>Each group picks a whip, who keeps the discussion moving and forces a decision, and a clerk, who records the group's choices on the policy sheet and hands it in.</li>
+    </ol>`;
   }
   const steps = [];
   for (const sid of shocksOf(b.plan)) steps.push(["Shock", `<strong>${esc(SHOCK[sid].name)}.</strong> ${esc(SHOCK[sid].desc)}`]);
