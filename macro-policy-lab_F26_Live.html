@@ -1651,7 +1651,7 @@ function undo(){
 
 document.getElementById("shock").innerHTML = SHOCKS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
 document.getElementById("shock").addEventListener("change", e => { state.shockId = e.target.value; syncControls(); });
-document.getElementById("run").addEventListener("click", runNext);
+document.getElementById("run").addEventListener("click", () => runNext());
 document.getElementById("undo").addEventListener("click", undo);
 document.getElementById("reset").addEventListener("click", () => { freshState(); render(); });
 document.getElementById("sl-i").addEventListener("input", e => { state.iPlan = parseFloat(e.target.value); syncControls(); });
