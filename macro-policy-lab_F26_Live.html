@@ -68,6 +68,21 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);
 .yearpanel .yearsub{font-size:12px;margin:0;white-space:nowrap}
 .yearpanel .fld{margin:0;white-space:nowrap}
 .yearpanel select{flex:1;padding:5px 8px;font-size:13.5px}
+.shockpick{flex:1;position:relative;min-width:0}
+.govrow{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.govrow:empty{display:none}
+.partychip{font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.apprbar{flex:1;height:8px;border-radius:4px;background:var(--surface-3);position:relative;min-width:60px}
+.apprbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.apprbar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink-2)}
+.popyear .yearpanel{box-shadow:0 0 0 2px #b3261e inset}
+.shockpick summary{list-style:none;cursor:pointer;border:1px solid var(--line-2);border-radius:7px;padding:5px 26px 5px 8px;font-size:13.5px;background:var(--surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.shockpick summary::-webkit-details-marker{display:none}
+.shockpick summary::after{content:"\25BE";position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+.shocklist{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--line-2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;max-height:320px;overflow:auto}
+.shocklist label{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:5px;font-size:13.5px;cursor:pointer}
+.shocklist label:hover{background:var(--surface-3)}
+.shocklist .clear{display:block;width:100%;margin-top:4px;font-size:12.5px}
 .yearpanel .shockdesc{font-size:12px;margin:0;min-height:0;line-height:1.4}
 .yearpanel .fading{font-size:12px;margin:0}
 .yearpanel .stepbar{margin-top:0}
@@ -288,8 +303,9 @@ table.path .pos{color:var(--pos)} table.path .neg{color:var(--neg)}
     <section class="panel yearpanel">
       <div class="panel-body">
         <div class="yrow"><p class="yearhead" id="yearhead"></p><p class="yearsub"><span id="whenrun"></span> · <span id="yearsub"></span></p></div>
-        <div class="yrow"><label class="fld" for="shock">Shock</label><select id="shock"></select></div>
+        <div class="yrow"><span class="fld">Shocks</span><details class="shockpick" id="shockpick"><summary id="shocksum">No shock</summary><div class="shocklist" id="shocklist"></div></details></div>
         <p class="shockdesc"><span id="shockdesc"></span> <span class="fading" id="fading"></span></p>
+        <div class="govrow" id="govrow"></div>
         <div class="stepbar">
           <button id="run" class="primary"></button>
           <button id="undo">Undo</button>
@@ -310,7 +326,7 @@ table.path .pos{color:var(--pos)} table.path .neg{color:var(--neg)}
       </div>
 
       <section class="panel" id="pane-mon" role="tabpanel">
-        <div class="panel-head"><h2>Bank of Canada</h2><span class="when" id="whenmon"></span></div>
+        <div class="panel-head"><h2 id="monhead">Bank of Canada</h2><span class="when" id="whenmon"></span></div>
         <div class="panel-body">
           <p class="note"><strong>Takes effect this year.</strong> The overnight rate target; banks' prime rate is 2.2 points higher.</p>
           <div class="lever">
@@ -324,7 +340,7 @@ table.path .pos{color:var(--pos)} table.path .neg{color:var(--neg)}
       </section>
 
       <section class="panel" id="pane-fis" role="tabpanel" hidden>
-        <div class="panel-head"><h2>Federal budget</h2><span class="when" id="whenfis"></span></div>
+        <div class="panel-head"><h2 id="fishead">Federal budget</h2><span class="when" id="whenfis"></span></div>
         <div class="panel-body">
           <p class="note" id="lagnote"></p>
           <div class="group"><h3>Spending, $ billions</h3><div id="grp-spend"></div></div>
@@ -667,11 +683,11 @@ function runYearCore(prev, plan, t){
 }
 
 /* ---------- 2026 baseline ---------- */
-function baselineYear(){
+function baselineYear(plan){
   const pre = {P: 100/(1 + PAR.piT/100), pi: PAR.piT, D: PAR.D_1, iEff: PAR.iEff0, K: PAR.K0,
                debtRatio: 0.40, tariff: BUDGET2026.tariff, nomGDP: PAR.Ystar/(1 + PAR.piT/100), E: PAR.E0,
                bonds: PAR.bonds0, direct: 0, fxUS: PAR.fxUS0, tbills: PAR.tbills0};
-  return runYear(pre, {budget: Object.assign({}, BUDGET2026), mode: "manual", i: 2.75, active: []}, 0);
+  return runYear(pre, Object.assign({budget: Object.assign({}, BUDGET2026), mode: "manual", i: 2.75, active: [], shockIds: []}, plan || {}), 0);
 }
 
 function indexBudget(b, f){
@@ -700,7 +716,7 @@ const LEVERS = [
 ];
 
 const MON_LEVERS = [
-  {k: "qe",     name: "Quantitative easing: buy (+) or sell (−) long-term assets", min: -150, max: 300, step: 5, fmt: v => fmtS(v, 0, "B").replace(/^\+0B$/, "0B"),
+  {k: "qe",     fixed: true, name: "Quantitative easing: buy long-term assets", min: 0, max: 500, step: 5, fmt: v => fmtS(v, 0, "B").replace(/^\+0B$/, "0B"),
    tag: "Buys bonds and other securities with new money. Lowers long-term rates and mortgages, and lifts stock prices. Most useful when the policy rate is stuck at 0.25%."},
   {k: "fxi",    name: "Forex intervention: buy (+) or sell (−) Canadian dollars", min: -150, max: 150, step: 5, fmt: v => fmtS(v, 0, "B").replace(/^\+0B$/, "0B"),
    tag: "Buying C$ spends US$ reserves and lifts the dollar; selling C$ adds to reserves and weakens it."},
@@ -713,7 +729,7 @@ function freshState(){
   Object.assign(state, {
     history: [baselineYear()],
     undo: [],
-    mode: "manual", iPlan: 2.75, shockId: "none", active: [], mon: {qe: 0, fxi: 0, directPct: 0},
+    mode: "manual", iPlan: 2.75, shocks: [], started: false, active: [], mon: {qe: 0, fxi: 0, directPct: 0},
     budgetEffect: indexBudget(BUDGET2026, 1.02),   // passed last year: in effect for the year being planned
     budgetNext:   indexBudget(BUDGET2026, 1.0404), // the sliders: next year's budget
     perPerson: false
@@ -723,6 +739,35 @@ const cur   = () => state.history[state.history.length - 1];
 const prevR = () => state.history.length > 1 ? state.history[state.history.length - 2] : null;
 const planT = () => state.history.length;
 const yr    = t => PAR.y0 + t;
+const shocksOf = p => p.shockIds || (p.shockId && p.shockId !== "none" ? [p.shockId] : []);
+
+/* ---------- politics: Prosperity and Prudence alternate; low approval hands the populists one turn ---------- */
+const PARTY = {
+  prosperity: {name: "Prosperity Party", col: "#2e6fb5", goal: "Jobs and growth: unemployment at or below 6%."},
+  prudence:   {name: "Prudence Party",   col: "#2f8a5b", goal: "Fiscal restraint: debt to GDP back below 40%."},
+  populist:   {name: "Populist Party",   col: "#b3261e", goal: "Tariffs up, rates down, and the Bank buys the deficit. Runs fiscal AND monetary policy this year."}
+};
+const APPR0 = 55, APPR_MIN = 40;
+// citizens' verdict on a year: 60 at full employment and on-target inflation; each point of unemployment above 6%
+// or inflation outside the 1 to 3% band costs 4 points. Approval moves halfway toward that verdict each year.
+const verdict = r => 60 - 4*(r.u - PAR.un) - 4*Math.max(0, r.pi - 3, 1 - r.pi);
+// after a populist year, both main parties get a turn before voters can turn to the populists again
+const POP_COOL = 2;
+function politics(){
+  const H = state.history, appr = [], party = [null];
+  let a = APPR0, main = 0, since = Infinity;          // main-party turns since the last populist year
+  const pick = k => (appr[k - 1] < APPR_MIN && since >= POP_COOL) ? "populist" : (main % 2 ? "prudence" : "prosperity");
+  H.forEach((r, k) => {
+    if (k > 0){
+      const p = pick(k);
+      if (p === "populist") since = 0; else { main++; since++; }
+      party.push(p);
+    }
+    a = Math.min(95, Math.max(5, (a + verdict(r))/2));
+    appr.push(a);
+  });
+  return {appr, party, next: pick(H.length), cooling: since < POP_COOL};
+}
 
 /* ============================================================
    FORMATTING
@@ -1369,11 +1414,13 @@ function buildBudget(){
    PATH TABLE AND SCORECARD
    ============================================================ */
 function buildPath(){
-  const H = state.history;
+  const H = state.history, pol = politics();
   const rows = H.map((r, k) => {
-    const shock = r.plan.shockId && r.plan.shockId !== "none" ? SHOCK[r.plan.shockId].name : (k === 0 ? "Baseline" : "");
+    const sh = shocksOf(r.plan), shock = sh.length ? sh.map(id => SHOCK[id].name).join(", ") : (k === 0 ? "Baseline" : "");
     const g = r.gapPct, inb = r.pi >= 1 && r.pi <= 3;
-    return `<tr class="${k === H.length - 1 && k > 0 ? "cur" : ""}"><th>${r.year}</th><td class="l">${esc(shock)}</td>
+    const pp = pol.party[k] ? PARTY[pol.party[k]] : null;
+    return `<tr class="${k === H.length - 1 && k > 0 ? "cur" : ""}"><th>${r.year}</th><td class="l">${pp ? `<span style="color:${pp.col};font-weight:600">${pp.name.replace(" Party", "")}</span>` : "Start"}</td>
+      <td class="${pol.appr[k] < APPR_MIN ? "neg" : ""}">${pol.appr[k].toFixed(0)}%</td><td class="l">${esc(shock)}</td>
       <td>${r.iPol.toFixed(2)}%${r.plan.mode === "auto" && k > 0 ? ' <span class="auto">auto</span>' : ""}</td><td>${r.rb.toFixed(2)}%</td>
       <td>${n0(r.Y)}</td><td class="${g > 0.05 ? "pos" : g < -0.05 ? "neg" : ""}">${g.toFixed(1)}%</td>
       <td class="${inb ? "" : "neg"}">${r.pi.toFixed(1)}%</td><td>${r.u.toFixed(1)}%</td><td>${r.E.toFixed(3)}</td><td>${n0(r.NX)}</td>
@@ -1390,7 +1437,7 @@ function buildPath(){
       <span>Debt to GDP since 2026: <b>${fmtS(dD, 1, " points")}</b></span></div>`;
   }
   document.getElementById("path").innerHTML = `<div class="tblwrap"><table class="path"><thead><tr>
-    <th style="text-align:left">Year</th><th style="text-align:left">Shock</th><th>Policy rate</th><th>Borrowing rate</th><th>Real GDP</th><th>Gap</th>
+    <th style="text-align:left">Year</th><th style="text-align:left">Governing</th><th>Approval</th><th style="text-align:left">Shock</th><th>Policy rate</th><th>Borrowing rate</th><th>Real GDP</th><th>Gap</th>
     <th>Inflation</th><th>Unemp.</th><th>US$ per C$</th><th>Net exports</th><th>Balance ($B)</th><th>Debt / GDP</th></tr></thead>
     <tbody>${rows}</tbody></table></div>${score}`;
 }
@@ -1412,7 +1459,7 @@ function buildTiles(a, b){
     {l: "Debt to GDP", v: (b.debtRatio*100).toFixed(1) + "%", d: a ? (b.debtRatio - a.debtRatio)*100 : null, dp: 1, suf: " pts", good: -1, col: "var(--lras)"}
   ];
   return T.map(t => {
-    let cls = "", txt = t.note0 || "2026 baseline";
+    let cls = "", txt = t.note0 || (state.started && shocksOf(b.plan).length ? "2026 start" : "2026 baseline");
     if (t.d != null){
       txt = Math.abs(t.d) < 0.5*Math.pow(10, -t.dp) ? "no change" : fmtS(t.d, t.dp, t.suf) + " vs " + a.year;
       if (t.good && Math.abs(t.d) >= 0.5*Math.pow(10, -t.dp)) cls = (t.d > 0) === (t.good > 0) ? "good" : "bad";
@@ -1443,8 +1490,7 @@ function buildStory(a, b){
       <li><span class="step-tag">Hit Run and live with the consequences</span>Watch your choices ripple through every tab monitoring the economy. Monetary policy works this year, but budgets move at the speed of Parliament: the budget you set now first hits the economy next year. Undo exists for practice; real finance ministers don't get one.</li></ol>`;
   }
   const steps = [];
-  const sid = b.plan.shockId;
-  if (sid && sid !== "none") steps.push(["Shock", `<strong>${esc(SHOCK[sid].name)}.</strong> ${esc(SHOCK[sid].desc)}`]);
+  for (const sid of shocksOf(b.plan)) steps.push(["Shock", `<strong>${esc(SHOCK[sid].name)}.</strong> ${esc(SHOCK[sid].desc)}`]);
   const fading = b.plan.active.filter(s => s.start < b.t && Math.pow(SHOCK[s.id].rho ?? 0.5, b.t - s.start) > 0.1);
   if (fading.length) steps.push(["Still fading", listy(fading.map(s => `${SHOCK[s.id].name} (${b.year - (yr(s.start))} year${b.t - s.start > 1 ? "s" : ""} ago)`)) + " still weigh" + (fading.length > 1 ? "" : "s") + " on the economy, but less each year."]);
 
@@ -1502,7 +1548,11 @@ function buildStory(a, b){
 
   const bits = [`real GDP ${mv((b.Y/a.Y - 1)*100, 1, "%")}`, `inflation ${num(b.pi, 1, "%")}`, `unemployment ${num(b.u, 1, "%")}`];
   let outc = `<strong>Bottom line for ${b.year}:</strong> ${listy(bits)}.`;
-  if (sid === "supply" || (b.x.cost > 1 && b.gapPct < 0)) outc += ` <em>A supply shock is a dilemma:</em> raising rates fights inflation but deepens the slump, while cutting rates helps jobs but adds to inflation.`;
+  if (shocksOf(b.plan).includes("supply") || (b.x.cost > 1 && b.gapPct < 0)) outc += ` <em>A supply shock is a dilemma:</em> raising rates fights inflation but deepens the slump, while cutting rates helps jobs but adds to inflation.`;
+  const pol = politics(), k = state.history.length - 1, apK = pol.appr[k], apP = pol.appr[k - 1], nx = PARTY[pol.next];
+  steps.push(["Politics", `The ${PARTY[pol.party[k]].name} governed in ${b.year}. Approval ${apK > apP + 0.5 ? "rose" : apK < apP - 0.5 ? "fell" : "held"} to ${apK.toFixed(0)}%. `
+    + (pol.next === "populist" ? `<strong>Voters have had enough: the Populist Party takes power for ${yr(k + 1)} and controls both fiscal and monetary policy.</strong>`
+                               : `The ${nx.name} governs in ${yr(k + 1)}.`)]);
   return `<ol>${steps.map(s => `<li><span class="step-tag">${esc(s[0])}</span>${s[1]}</li>`).join("")}</ol><p class="outcome">${outc}</p>`;
 }
 
@@ -1512,14 +1562,14 @@ function buildStory(a, b){
 /* Dollar-amount inputs have no hard cap: dragging a slider to its end widens its range.
    Rates (taxes, the share of the deficit bought) keep their fixed range. */
 function stretch(el, L){
-  if (L.grp === "tax" || L.rate) return;
+  if (L.grp === "tax" || L.rate || L.fixed) return;
   const v = parseFloat(el.value), lo = parseFloat(el.min), hi = parseFloat(el.max), st = parseFloat(el.step);
   const R = ui.range[L.k] = ui.range[L.k] || {};
   if (v >= hi - st/2) R.max = Math.ceil(hi*1.5/10)*10;
   if (lo < 0 && v <= lo + st/2) R.min = Math.floor(lo*1.5/10)*10;
 }
 function applyRange(el, L, v){
-  if (L.grp === "tax" || L.rate){ el.min = L.min; el.max = L.max; return; }
+  if (L.grp === "tax" || L.rate || L.fixed){ el.min = L.min; el.max = L.max; return; }
   const R = ui.range[L.k] || {};
   el.max = Math.max(L.max, R.max || 0, Math.ceil(v*1.1/10)*10);
   el.min = Math.min(L.min, R.min ?? 0, Math.floor(v*1.1/10)*10);
@@ -1547,7 +1597,7 @@ function buildLevers(){
 
 function lockIfView(){
   if (!VIEW) return;
-  document.querySelectorAll(".rail input, #shock").forEach(e => { e.disabled = true; });
+  document.querySelectorAll(".rail input, #shocklist input, #shocklist button").forEach(e => { e.disabled = true; });
 }
 function syncControls(){
   const t = planT(), y = yr(t), b = cur();
@@ -1558,17 +1608,30 @@ function syncControls(){
      Debt by ${p2.year}: <b>${n0(p2.D)}B</b>, ${(p2.debtRatio*100).toFixed(1)}% of GDP
      <small>Estimated at ${b.year}'s economy. The actual balance will differ as the economy moves.</small>`;
   buildBudget();
-  document.getElementById("yearhead").textContent = "Planning " + y;
-  document.getElementById("yearsub").textContent = t === 1 ? "starting from 2026" : "last run " + b.year;
-  document.getElementById("whenrun").textContent = "Round " + t;
-  document.getElementById("whenmon").textContent = "for " + y;
+  const st = state.started, ry = st ? y : b.year;
+  document.getElementById("yearhead").textContent = st ? "Planning " + y : "Starting year " + b.year;
+  document.getElementById("yearsub").textContent = !st ? "set the starting conditions" : t === 1 ? "starting from 2026" : "last run " + b.year;
+  document.getElementById("whenrun").textContent = "Round " + (st ? t : 0);
+  document.getElementById("whenmon").textContent = "for " + ry;
   document.getElementById("whenfis").textContent = "for " + yr(t + 1);
   document.getElementById("lagnote").innerHTML = `<strong>On the books now, in the economy a year later (fiscal lag).</strong> The sliders set the ${yr(t + 1)} budget, in orange; its deficit shows below and is added to debt right away. ${y} runs on the budget passed last year, in blue. Spending is indexed to 2% inflation by default.`;
-  document.getElementById("run").textContent = "Run " + y;
-  document.getElementById("undo").disabled = state.history.length < 2;
-  document.getElementById("reset").disabled = state.history.length < 2;
-  document.getElementById("shock").value = state.shockId;
-  document.getElementById("shockdesc").textContent = SHOCK[state.shockId].desc;
+  document.getElementById("run").textContent = "Run " + ry;
+  const pol = politics(), P = PARTY[pol.next], ap = pol.appr[pol.appr.length - 1];
+  const pop = st && pol.next === "populist";
+  document.body.classList.toggle("popyear", pop);
+  document.getElementById("govrow").innerHTML = st
+    ? `<span class="partychip" style="background:${P.col}" title="${esc(P.goal)}">${P.name}</span>
+       <span title="Each point of unemployment above 6%, or inflation outside 1 to 3%, costs approval. Below ${APPR_MIN}%, the populists take over for a year, then both main parties get a turn before they can return.">Approval <b>${ap.toFixed(0)}%</b>${pol.cooling && pol.next !== "populist" ? " · grace year" : ""}</span>
+       <span class="apprbar"><i style="width:${ap}%;background:${ap < APPR_MIN ? "#b3261e" : ap < 50 ? "#c98a1a" : "#2f8a5b"}"></i><b style="left:${APPR_MIN}%"></b></span>`
+    : `<span>Approval starts at ${APPR0}%. Below ${APPR_MIN}%, the populists take power for a year.</span>`;
+  document.getElementById("monhead").textContent = pop ? "Bank of Canada, run by the Populists" : "Bank of Canada";
+  document.getElementById("fishead").textContent = st ? "Federal budget, " + P.name : "Federal budget";
+  document.getElementById("undo").disabled = !state.undo.length;
+  document.getElementById("reset").disabled = !state.started;
+  document.querySelectorAll("#shocklist input").forEach(e => { e.checked = state.shocks.includes(e.value); });
+  const sel = state.shocks.map(id => SHOCK[id]);
+  document.getElementById("shocksum").textContent = sel.length ? sel.map(s => s.name).join(", ") : "No shock";
+  document.getElementById("shockdesc").textContent = sel.length ? sel.map(s => s.desc).join(" ") : (st ? SHOCK.none.desc : "Pick shocks to start the economy off balance, or run 2026 as it is.");
   const fading = state.active.filter(s => Math.pow(SHOCK[s.id].rho ?? 0.5, t - s.start) > 0.1 || SHOCK[s.id].ystarPerm);
   document.getElementById("fading").textContent = fading.length ? "Still in play from earlier years: " + listy(fading.map(s => SHOCK[s.id].name)) + "." : "";
 
@@ -1598,7 +1661,10 @@ function syncControls(){
     el.value = state.budgetNext[L.k];
     document.getElementById("v1-" + L.k).textContent = y + ": " + L.fmt(state.budgetEffect[L.k]);
     document.getElementById("v2-" + L.k).textContent = yr(t + 1) + ": " + L.fmt(state.budgetNext[L.k]);
+    el.disabled = VIEW || !st;
   }
+  document.getElementById("keepbudget").disabled = VIEW || !st;
+  if (!st) document.getElementById("lagnote").innerHTML = `<strong>Budget 2026 is already in place.</strong> Run the 2026 starting year first; the fiscal levers open after that.`;
 }
 
 function render(){
@@ -1627,30 +1693,54 @@ function render(){
    WIRE UP
    ============================================================ */
 function runNext(quiet){
+  const snap = {budgetEffect: state.budgetEffect, budgetNext: Object.assign({}, state.budgetNext), active: state.active,
+                shocks: state.shocks.slice(), iPlan: state.iPlan, mode: state.mode, mon: Object.assign({}, state.mon), started: state.started};
+  if (!state.started){
+    // starting year: re-run 2026 with the chosen shocks and Bank settings, so the game can start off balance
+    const active = state.shocks.map(id => ({id, start: 0}));
+    const r0 = baselineYear({i: state.iPlan, active, shockIds: state.shocks.slice(), mon: Object.assign({}, state.mon)});
+    state.undo.push(Object.assign(snap, {history: state.history}));
+    state.history = [r0];
+    state.active = active;
+    state.started = true;
+    state.shocks = [];
+    state.iPlan = r0.iPol;
+    state.mon = {qe: 0, fxi: 0, directPct: 0};
+    if (!quiet) render();
+    return;
+  }
   const t = planT(), prev = cur();
-  const active = state.shockId !== "none" ? state.active.concat([{id: state.shockId, start: t}]) : state.active.slice();
-  const plan = {budget: Object.assign({}, state.budgetEffect), mode: state.mode, i: state.iPlan, active, shockId: state.shockId, mon: Object.assign({}, state.mon)};
+  const active = state.active.concat(state.shocks.map(id => ({id, start: t})));
+  const plan = {budget: Object.assign({}, state.budgetEffect), mode: state.mode, i: state.iPlan, active, shockIds: state.shocks.slice(), mon: Object.assign({}, state.mon)};
   const r = runYear(prev, plan, t);
-  state.undo.push({budgetEffect: state.budgetEffect, budgetNext: Object.assign({}, state.budgetNext), active: state.active,
-                   shockId: state.shockId, iPlan: state.iPlan, mode: state.mode, mon: Object.assign({}, state.mon)});
+  state.undo.push(snap);
   state.history.push(r);
   state.active = active;
   state.budgetEffect = Object.assign({}, state.budgetNext);
   state.budgetNext = indexBudget(state.budgetNext, 1.02);
-  state.shockId = "none";
+  state.shocks = [];
   state.iPlan = r.iPol;
   state.mon = {qe: 0, fxi: 0, directPct: 0};   // one-off operations: they reset each year
   if (!quiet) render();
 }
 function undo(){
-  if (state.history.length < 2) return;
-  state.history.pop();
-  Object.assign(state, state.undo.pop());
+  if (!state.undo.length) return;
+  const u = state.undo.pop();
+  if (u.history) state.history = u.history; else state.history.pop();
+  delete u.history;
+  Object.assign(state, u);
   render();
 }
 
-document.getElementById("shock").innerHTML = SHOCKS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-document.getElementById("shock").addEventListener("change", e => { state.shockId = e.target.value; syncControls(); });
+document.getElementById("shocklist").innerHTML = SHOCKS.filter(s => s.id !== "none").map(s =>
+  `<label><input type="checkbox" value="${s.id}">${esc(s.name)}</label>`).join("") + `<button class="minibtn clear" id="shockclear">No shock</button>`;
+document.getElementById("shocklist").addEventListener("change", e => {
+  const id = e.target.value;
+  state.shocks = e.target.checked ? state.shocks.concat([id]) : state.shocks.filter(s => s !== id);
+  syncControls();
+});
+document.getElementById("shockclear").addEventListener("click", () => { state.shocks = []; document.getElementById("shockpick").open = false; syncControls(); });
+document.addEventListener("click", e => { const p = document.getElementById("shockpick"); if (p.open && !p.contains(e.target)) p.open = false; });
 document.getElementById("run").addEventListener("click", () => runNext());
 document.getElementById("undo").addEventListener("click", undo);
 document.getElementById("reset").addEventListener("click", () => { freshState(); render(); });
@@ -1679,11 +1769,10 @@ const B_KEYS = SPEND_KEYS.concat(TAX_KEYS);
 const toArr = b => B_KEYS.map(k => Math.round(b[k]*10)/10);
 const toBudget = a => Object.fromEntries(B_KEYS.map((k, i) => [k, a[i]]));
 function encodeGame(){
-  const y = state.history.slice(1).map(r => {
-    const m = r.plan.mon || {};
-    return [SHOCKS.findIndex(s => s.id === (r.plan.shockId || "none")), r.plan.i, m.qe || 0, m.fxi || 0, m.directPct || 0].concat(toArr(r.plan.budget));
-  });
-  const json = JSON.stringify({v: 1, y, n: toArr(state.budgetEffect)});
+  const enc = r => { const m = r.plan.mon || {};
+    return [shocksOf(r.plan).map(id => SHOCKS.findIndex(s => s.id === id)), r.plan.i, m.qe || 0, m.fxi || 0, m.directPct || 0]; };
+  const y = state.history.slice(1).map(r => enc(r).concat(toArr(r.plan.budget)));
+  const json = JSON.stringify({v: 2, s: state.started ? enc(state.history[0]) : null, y, n: toArr(state.budgetEffect)});
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 function decodeGame(s){
@@ -1692,8 +1781,13 @@ function decodeGame(s){
 }
 function loadGame(g){
   freshState();
+  const ids = v => (Array.isArray(v) ? v : [v]).map(i => (SHOCKS[i] || SHOCKS[0]).id).filter(id => id !== "none");
+  if (g.s){
+    state.shocks = ids(g.s[0]); state.iPlan = g.s[1]; state.mon = {qe: g.s[2], fxi: g.s[3], directPct: g.s[4]};
+    runNext(true);
+  } else state.started = true;   // links made before the starting year existed
   g.y.forEach((e, k) => {
-    state.shockId = (SHOCKS[e[0]] || SHOCKS[0]).id;
+    state.shocks = ids(e[0]);
     state.iPlan = e[1];
     state.mon = {qe: e[2], fxi: e[3], directPct: e[4]};
     state.budgetEffect = toBudget(e.slice(5, 14));
@@ -1710,7 +1804,7 @@ function baseUrl(){
 function drawShare(){
   const base = baseUrl(), box = document.getElementById("qrsvg");
   const n = state.history.length - 1;
-  document.getElementById("sharenote").textContent = n ? `View-only copy of the game through ${cur().year} (${n} year${n > 1 ? "s" : ""} run).` : "No years run yet: students will see the 2026 starting point.";
+  document.getElementById("sharenote").textContent = state.started ? `View-only copy of the game through ${cur().year}.` : "No years run yet: students will see the 2026 starting point.";
   if (!base){ box.textContent = "Paste the D2L address of the simulator file below to make the QR code."; return ""; }
   const link = base + "#g=" + encodeGame();
   try {
