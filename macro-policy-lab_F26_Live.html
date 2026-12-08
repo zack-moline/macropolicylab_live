@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principles of Macroeconomics Policy Lab</title>
+<style>
+:root{
+  --ground:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa; --surface-3:#e9edf1;
+  --ink:#16202b; --ink-2:#4d5a68; --ink-3:#7b8794;
+  --line:#d5dce3; --line-2:#c2ccd6;
+  --p1:#3d6b9e; --p2:#c25e00; --lras:#6b7885;
+  --pos:#2c7a52; --neg:#b0392f; --accent:#1d4e79; --band:#2c7a5218;
+  --c1:#1d4e79; --c2:#3d8bb8; --c3:#7fb6d6; --c4:#c25e00; --c5:#e39a4f; --c6:#8a6bb0; --c7:#b0392f;
+  --r1:#2c7a52; --r2:#5aa67b; --r3:#9ccdaf; --r4:#6b7885; --r5:#b5bec7;
+  --p2-soft:#c25e0022;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 4px 14px rgba(22,32,43,.05);
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0e141b; --surface:#161f28; --surface-2:#1c2731; --surface-3:#22303c;
+    --ink:#e6ecf2; --ink-2:#a3b1bf; --ink-3:#71808f;
+    --line:#2a3641; --line-2:#38495a;
+    --p1:#6fa3d8; --p2:#f0913c; --lras:#8d9aa7;
+    --pos:#56b483; --neg:#e2695e; --accent:#7fb2e0; --band:#56b4832a;
+    --c1:#7fb2e0; --c2:#4f93c4; --c3:#2f6a96; --c4:#f0913c; --c5:#c2742f; --c6:#a98bd0; --c7:#e2695e;
+    --r1:#56b483; --r2:#3f8f63; --r3:#2b6647; --r4:#8d9aa7; --r5:#5c6b79;
+    --p2-soft:#f0913c2e;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+    --ground:#0e141b; --surface:#161f28; --surface-2:#1c2731; --surface-3:#22303c;
+    --ink:#e6ecf2; --ink-2:#a3b1bf; --ink-3:#71808f;
+    --line:#2a3641; --line-2:#38495a;
+    --p1:#6fa3d8; --p2:#f0913c; --lras:#8d9aa7;
+    --pos:#56b483; --neg:#e2695e; --accent:#7fb2e0; --band:#56b4832a;
+    --c1:#7fb2e0; --c2:#4f93c4; --c3:#2f6a96; --c4:#f0913c; --c5:#c2742f; --c6:#a98bd0; --c7:#e2695e;
+    --r1:#56b483; --r2:#3f8f63; --r3:#2b6647; --r4:#8d9aa7; --r5:#5c6b79;
+    --p2-soft:#f0913c2e;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+.num,.mono{font-variant-numeric:tabular-nums}
+.wrap{max-width:1560px;margin:0 auto;padding:24px 22px 60px}
+
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.masthead h1{font-size:28px;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.1;text-wrap:balance}
+.legend{display:flex;gap:16px;align-items:center;font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);padding-bottom:4px}
+.legend span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.swatch{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+
+.top,.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.top{align-items:stretch;margin-bottom:18px}
+.top .tiles{margin:0;grid-auto-rows:1fr;gap:8px}
+.top .tile{padding:8px 12px 8px}
+.top .tile-label{font-size:10px;margin-bottom:1px}
+.top .tile-val{font-size:20px}
+.top .tile-delta{font-size:11.5px;margin-top:2px;line-height:1.35}
+.yearpanel .panel-body{padding:10px 14px 12px;display:flex;flex-direction:column;gap:7px}
+.yrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.yearpanel .yearhead{font-size:20px;margin:0}
+.yearpanel .yearsub{font-size:12px;margin:0;white-space:nowrap}
+.yearpanel .fld{margin:0;white-space:nowrap}
+.yearpanel select{flex:1;padding:5px 8px;font-size:13.5px}
+.yearpanel .shockdesc{font-size:12px;margin:0;min-height:0;line-height:1.4}
+.yearpanel .fading{font-size:12px;margin:0}
+.yearpanel .stepbar{margin-top:0}
+.yearpanel .stepbar button{padding:7px 10px}
+.work{align-items:start;margin-top:4px}
+@media (max-width:1100px){.top,.work{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:4px;background:var(--surface-3);border-radius:9px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 12px;border-radius:7px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabnote{margin:0 0 10px;font-size:13px;color:var(--ink-3)}
+.rtabs button{font-size:13px;padding:9px 6px;line-height:1.25}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px}
+.item .nm{font-size:13.5px;font-weight:600}
+.item .un{font-size:11.5px;color:var(--ink-3);min-height:1.3em}
+.item .pr{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:4px}
+.item .ch{font-size:12.5px;font-variant-numeric:tabular-nums}
+.item .why{font-size:11.5px;color:var(--ink-3);margin-top:4px;line-height:1.4}
+.up-bad{color:var(--neg)} .down-good{color:var(--pos)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin:6px 0 2px}
+.lgd i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.sharebtn{margin-left:auto;align-self:center}
+.viewbanner{background:var(--p2-soft);border:1px solid var(--p2);color:var(--ink);border-radius:9px;padding:9px 14px;margin:0 0 14px;font-size:14px}
+.sharebox{position:fixed;inset:0;background:rgba(10,16,22,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.sharebox[hidden]{display:none}
+.sharecard{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;width:min(560px,100%);max-height:96vh;overflow:auto}
+.qrsvg{background:#fff;border-radius:8px;padding:10px;display:flex;justify-content:center;min-height:120px;align-items:center;color:#4d5a68;font-size:13px;text-align:center}
+.qrsvg svg{width:100%;max-width:460px;height:auto;display:block}
+.urlin{width:100%;font:inherit;font-size:13px;padding:7px 9px;border-radius:7px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink)}
+body.viewonly #share,body.viewonly .stepbar,body.viewonly #keepbudget{display:none}
+.bigpic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.bigpic{grid-template-columns:minmax(0,1fr)}}
+.bpcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+table.bt.compact{font-size:12px} table.bt.compact th,table.bt.compact td{padding:3px 6px}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.big{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:4px 0 0}
+.bnote{font-size:13px;color:var(--ink-2);margin:6px 0 0}
+table.bt td.rd{text-align:left;white-space:normal;color:var(--ink-3);font-size:12px;min-width:160px}
+
+.rail{position:sticky;top:14px;display:flex;flex-direction:column;max-height:calc(100vh - 28px);overflow-y:auto;padding-right:2px}
+@media (max-width:1100px){.rail{position:static;max-height:none;overflow:visible}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.panel-head{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.panel-head h2{margin:0;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.panel-head .when{font-size:12px;color:var(--ink-3);font-weight:600}
+.panel-body{padding:13px 16px 16px}
+.note{font-size:12.5px;color:var(--ink-3);margin:0 0 12px;line-height:1.45}
+.note strong{color:var(--ink-2)}
+
+.yearhead{font-size:24px;font-weight:700;margin:0 0 2px;letter-spacing:-.01em}
+.yearsub{font-size:13px;color:var(--ink-3);margin:0 0 12px}
+label.fld{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin:0 0 5px;text-transform:uppercase;letter-spacing:.06em}
+select{width:100%;font:inherit;font-size:14px;padding:7px 9px;border-radius:7px;border:1px solid var(--line-2);
+  background:var(--surface-2);color:var(--ink)}
+.shockdesc{font-size:13px;color:var(--ink-2);margin:7px 0 0;min-height:2.6em}
+.fading{font-size:12px;color:var(--ink-3);margin:6px 0 0}
+
+.stepbar{display:grid;grid-template-columns:1fr auto auto;gap:7px;margin-top:14px}
+button{font-family:var(--font)}
+.stepbar button,.minibtn{font-size:13px;font-weight:600;cursor:pointer;padding:9px 11px;border-radius:7px;
+  border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2)}
+.stepbar button:not(.primary):hover:not(:disabled),.minibtn:hover{background:var(--surface-3);color:var(--ink)}
+.stepbar button.primary{background:var(--p2);border-color:var(--p2);color:#fff;font-size:14px}
+.stepbar button.primary:hover{filter:brightness(1.08)}
+.stepbar button:disabled{opacity:.4;cursor:not-allowed}
+.minibtn{padding:5px 9px;font-size:12px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.toggle2{display:flex;background:var(--surface-3);border-radius:7px;padding:3px;margin-bottom:13px}
+.toggle2 button{flex:1;border:0;background:transparent;cursor:pointer;padding:7px 6px;border-radius:5px;
+  font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.toggle2 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+.group{margin-top:16px}
+.group:first-child{margin-top:0}
+.group > h3{margin:0 0 9px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);
+  display:flex;align-items:center;gap:9px}
+.group > h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.lever{margin-bottom:12px}
+.lever-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px}
+.lever-name{font-size:13.5px;font-weight:500}
+.lever-vals{font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v1{color:var(--p1)} .v2{color:var(--p2);font-weight:700} .vsep{color:var(--ink-3);padding:0 4px}
+.lever-tag{font-size:11px;color:var(--ink-3);margin-top:-1px}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--surface-3);border:1px solid var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--surface-3);border:1px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--p2);
+  border:2px solid var(--surface);box-shadow:0 0 0 1px var(--p2);margin-top:-6.5px}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--p2);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--p2)}
+input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.rule{font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:4px 0 0}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 13px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tile-col,var(--line-2))}
+.tile-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:3px}
+.tile-val{font-size:24px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tile-delta{font-size:12.5px;margin-top:4px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tile-delta.good{color:var(--pos)} .tile-delta.bad{color:var(--neg)}
+
+/* story */
+details.story{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--p2);border-radius:10px;
+  box-shadow:var(--shadow);padding:16px 22px 18px;margin-bottom:20px}
+details.story summary{cursor:pointer;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);list-style:none}
+details.story summary::-webkit-details-marker{display:none}
+details.story summary::before{content:"▸ ";color:var(--ink-3)}
+details.story[open] summary::before{content:"▾ "}
+.story ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:9px}
+.story ol li{counter-increment:step;padding-left:36px;position:relative;font-size:14.5px;line-height:1.5}
+.story ol li::before{content:counter(step);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;
+  background:var(--surface-3);color:var(--ink-2);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.story .step-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);display:block}
+.story .lead{font-size:15.5px;margin:10px 0 0}
+.story .outcome{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+b.num{font-weight:600}
+.up-t{color:var(--pos);font-weight:600} .down-t{color:var(--neg);font-weight:600}
+
+/* sections and charts */
+.sect{margin:24px 0 10px;display:flex;align-items:baseline;gap:12px}
+.sect h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.sect p{margin:0;font-size:13px;color:var(--ink-3)}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:15px 17px 13px;display:flex;flex-direction:column}
+.card h3{margin:0;font-size:15px;font-weight:600}
+.card .sub{margin:2px 0 8px;font-size:12.5px;color:var(--ink-3);line-height:1.4}
+.card svg{width:100%;height:auto;display:block;overflow:visible}
+.card .mini-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:6px 0 0}
+.readout{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;font-size:13px;align-items:baseline}
+.readout .rh{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding-bottom:3px;text-align:right}
+.readout .rl{color:var(--ink-2)}
+.readout .rv{font-variant-numeric:tabular-nums;text-align:right}
+.readout .rv.c1{color:var(--p1)} .readout .rv.c2{color:var(--p2);font-weight:600}
+.readout .rule2{grid-column:1/-1;height:1px;background:var(--line);margin:3px 0}
+.readout .tot{font-weight:700}
+.tk{font-size:10.5px;fill:var(--ink-3);font-family:var(--font)}
+.cl{font-size:11.5px;font-weight:700;font-family:var(--font)}
+.ax{font-size:11px;font-weight:600;fill:var(--ink-2);font-family:var(--font)}
+
+/* budget tracker */
+.budget{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.bviz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.tblwrap{overflow-x:auto;min-width:0;max-width:100%}
+table.bt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.bt th,table.bt td{padding:4px 9px;text-align:right;white-space:nowrap}
+table.bt thead th{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);border-bottom:1.5px solid var(--line-2)}
+table.bt tbody th{text-align:left;font-weight:500;color:var(--ink-2)}
+table.bt tr.hd th{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);padding-top:11px}
+table.bt tr.tot th,table.bt tr.tot td{font-weight:700;border-top:1px solid var(--line)}
+table.bt tr.key th,table.bt tr.key td{font-weight:700;color:var(--ink)}
+table.bt td.cur{background:var(--p2-soft)}
+table.bt .neg{color:var(--neg)} table.bt .pos{color:var(--pos)}
+table.bt td.plan,table.bt th.plan{background:var(--surface-2);font-style:italic}
+table.bt td.plan{color:var(--ink-2)}
+table.bt td.plan1,table.bt th.plan1{border-left:1.5px dashed var(--line-2)}
+.planbox{font-size:13px;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:9px 11px;margin:4px 0 12px;line-height:1.5}
+.planbox b{font-variant-numeric:tabular-nums}
+.planbox .neg{color:var(--neg)} .planbox .pos{color:var(--pos)}
+.planbox small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:3px}
+.bsgrid{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;font-size:13px;align-items:baseline;margin-top:4px}
+.bsgrid .h{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding-top:8px}
+.bsgrid .l{color:var(--ink-2)} .bsgrid .v{text-align:right;font-variant-numeric:tabular-nums}
+.bsgrid .v1{color:var(--p1)} .bsgrid .v2{color:var(--p2);font-weight:600}
+.bsgrid .tot{font-weight:700;border-top:1px solid var(--line);padding-top:3px}
+.bsgrid .ops{grid-column:1/-1;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.auto{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-left:5px}
+.swl{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.btop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+
+/* path table */
+table.path{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;min-width:860px}
+table.path th,table.path td{padding:6px 7px;text-align:right;white-space:nowrap}
+table.path thead th{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);border-bottom:1.5px solid var(--line-2)}
+table.path tbody th,table.path td.l{text-align:left}
+table.path td.l{white-space:normal;min-width:120px;max-width:170px}
+table.path tbody tr{border-bottom:1px solid var(--line)}
+table.path tr.cur{background:var(--p2-soft)}
+table.path .pos{color:var(--pos)} table.path .neg{color:var(--neg)}
+.score{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--ink-2)}
+.score b{color:var(--ink)}
+
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.6;max-width:110ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1>Principles of Macroeconomics Policy Lab</h1>
+    <button class="minibtn sharebtn" id="share">Share with class (QR code)</button>
+    <div class="legend">
+      <span><i class="swatch" style="border-top-color:var(--p1);border-top-style:dashed"></i> <span id="leg1">Last year</span></span>
+      <span><i class="swatch" style="border-top-color:var(--p2)"></i> <span id="leg2">This year</span></span>
+      <span><i class="swatch" style="border-top-color:var(--lras);border-top-style:dotted"></i> Potential / neutral</span>
+    </div>
+  </header>
+
+  <p class="viewbanner" id="viewbanner" hidden></p>
+  <div class="sharebox" id="sharebox" hidden>
+    <div class="sharecard" role="dialog" aria-label="Share this game with the class">
+      <h3 style="margin:0 0 4px">Scan to follow the class game</h3>
+      <p class="note" id="sharenote" style="margin:0 0 10px"></p>
+      <div id="qrsvg" class="qrsvg"></div>
+      <label class="fld" for="baseurl" style="margin-top:12px">Address of the simulator file in D2L</label>
+      <input id="baseurl" class="urlin" type="url" placeholder="https://.../macro-policy-lab_F26.html" spellcheck="false">
+      <p class="note" style="margin:6px 0 10px">Paste this once; it's remembered on this computer. Students get a view-only copy of every year run so far. Press this button again after each round for a fresh code.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="minibtn" id="copylink">Copy link</button><button class="minibtn" id="closeshare">Close</button></div>
+    </div>
+  </div>
+  <div class="top">
+    <section class="panel yearpanel">
+      <div class="panel-body">
+        <div class="yrow"><p class="yearhead" id="yearhead"></p><p class="yearsub"><span id="whenrun"></span> · <span id="yearsub"></span></p></div>
+        <div class="yrow"><label class="fld" for="shock">Shock</label><select id="shock"></select></div>
+        <p class="shockdesc"><span id="shockdesc"></span> <span class="fading" id="fading"></span></p>
+        <div class="stepbar">
+          <button id="run" class="primary"></button>
+          <button id="undo">Undo</button>
+          <button id="reset">Start over</button>
+        </div>
+      </div>
+    </section>
+    <section class="tiles" id="tiles" aria-label="Key indicators"></section>
+  </div>
+
+  <details class="story" id="storybox" open><summary id="storysum">What happened</summary><div id="story"></div></details>
+
+  <div class="work">
+    <aside class="rail">
+      <div class="tabs" role="tablist" aria-label="Policy">
+        <button role="tab" id="tab-mon" aria-controls="pane-mon">Monetary policy</button>
+        <button role="tab" id="tab-fis" aria-controls="pane-fis">Fiscal policy</button>
+      </div>
+
+      <section class="panel" id="pane-mon" role="tabpanel">
+        <div class="panel-head"><h2>Bank of Canada</h2><span class="when" id="whenmon"></span></div>
+        <div class="panel-body">
+          <p class="note"><strong>Takes effect this year.</strong> The overnight rate target; banks' prime rate is 2.2 points higher.</p>
+          <div class="lever">
+            <div class="lever-top"><span class="lever-name">Policy interest rate</span>
+              <span class="lever-vals"><span class="v1" id="v1-i"></span><span class="vsep">→</span><span class="v2" id="v2-i"></span></span></div>
+            <input type="range" id="sl-i" min="0.25" max="10" step="0.25" aria-label="Policy interest rate">
+          </div>
+          <div class="planbox" id="omobox"></div>
+          <div class="group"><h3>Other tools, this year</h3><div id="grp-mon"></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="pane-fis" role="tabpanel" hidden>
+        <div class="panel-head"><h2>Federal budget</h2><span class="when" id="whenfis"></span></div>
+        <div class="panel-body">
+          <p class="note" id="lagnote"></p>
+          <div class="group"><h3>Spending, $ billions</h3><div id="grp-spend"></div></div>
+          <div class="group"><h3>Taxes, %</h3><div id="grp-tax"></div></div>
+          <div class="planbox" id="planbox" aria-live="polite"></div>
+          <button class="minibtn" id="keepbudget">Reset to this year's budget, indexed to inflation</button>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="tabs rtabs" role="tablist" aria-label="Charts">
+        <button role="tab" id="tab-out" aria-controls="pane-out">The big picture</button>
+        <button role="tab" id="tab-mkt" aria-controls="pane-mkt">Markets</button>
+        <button role="tab" id="tab-col" aria-controls="pane-col">Cost of living</button>
+        <button role="tab" id="tab-rates" aria-controls="pane-rates">Interest rates</button>
+        <button role="tab" id="tab-assets" aria-controls="pane-assets">Stocks and housing</button>
+      </div>
+      <div id="pane-out" role="tabpanel"><p class="tabnote">Where the economy lands, and what it does to the government's and the Bank's books.</p>
+        <div class="bigpic"><div class="bpcol" id="charts-out"></div><div class="bpcol"><section class="card" id="budget"></section><div id="bswrap"></div></div></div></div>
+      <div id="pane-mkt" role="tabpanel" hidden><p class="tabnote">Where interest rates and the dollar come from.</p><section class="charts" id="charts-mkt"></section></div>
+      <div id="pane-col" role="tabpanel" hidden><p class="tabnote">Everyday prices in current dollars. The prices are made up, but they move with the economy and the shocks.</p><section id="col"></section></div>
+      <div id="pane-rates" role="tabpanel" hidden><p class="tabnote">The Bank sets one rate; every other rate is built on top of it.</p><section class="card" id="rates"></section></div>
+      <div id="pane-assets" role="tabpanel" hidden><p class="tabnote">Stock and home prices respond to interest rates, profits, incomes and shocks. They are calculated from the economy but do not feed back into it.</p><section id="assets"></section></div>
+    </main>
+  </div>
+
+  <div class="sect"><h2>The path so far</h2></div>
+  <section class="card" id="path"></section>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+// Copyright (c) 2009 Kazuhiko Arase
+// Licensed under the MIT license:
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+"use strict";
+/* ============================================================
+   THE MODEL
+   One round = one year. Real quantities are in billions of 2026
+   dollars; budget and debt figures are in current (nominal) dollars.
+   ============================================================ */
+
+const PAR = {
+  y0: 2026,                 // baseline year
+  Ystar: 3425,              // potential real GDP, $B (Budget 2026: debt 1,366.5B = 39.9% of GDP)
+  piT: 2,                   // inflation target, %
+  un: 6.0,                  // natural rate of unemployment, %
+  okun: 0.5,                // Okun's law: u = un - 0.5 x output gap (%)
+  gamma: 0.5,               // SRAS: a 1% gap moves prices 0.5% away from what was expected
+  gapMax: 0.08,             // SRAS turns vertical as output nears 8% above potential (capacity)
+  anchor: 0.8,              // expected inflation = 0.8 x target + 0.2 x last year's inflation
+
+  mpc: 0.5,                 // marginal propensity to consume out of disposable income
+  wealth: 600,              // wealth effect: prices 10% above trend cut consumption by 60B
+  cR: 6,                    // consumption falls 6B per point of real borrowing rate
+  I0: 720,                  // investment at the baseline real borrowing rate
+  iR: 20,                   // investment falls 20B per point of real borrowing rate
+  iCorp: 3,                 // investment falls 3B per point of corporate tax rate
+  rr0: 2.95,                // baseline real borrowing rate, % (4.95% nominal less 2% expected inflation)
+
+  X0: 1095, mpm: 0.25,      // exports; imports = M0 + 0.25 Y + ...
+  nxQ: 500,                 // a 10% real appreciation cuts exports 50B and raises imports 50B
+  kE: 2000,                 // capital flows: a 10% dearer dollar cuts inflows 200B and raises outflows 200B
+  kR: 40,                   // each point of rate gap vs the world pulls 40B in (and keeps 40B home)
+  FI0: 335, FO0: 300,       // gross capital inflows / outflows at baseline
+  E0: 0.72,                 // exchange rate, US$ per C$ ("Option A")
+  rw: 4.95,                 // world borrowing rate, %
+
+  tau0: 1, tarImp: 4, tarRet: 6, tarCost: 0.12, tarY: 0.0005,  // tariffs, per point: imports -4B, exports -6B (retaliation), prices +0.12% once, potential -0.05%
+
+  md0: 140, mdY: 0.4, mdI: 50,   // money demand (real): 140 + 0.4 Y - 50 i
+
+  sprP: 2.2,                // borrowing (prime) rate = policy rate + 2.2 + risk premium
+  sprG: 1.85,               // federal borrowing rate = policy rate + 1.85 + risk premium
+  rpStart: 0.50, rpSlope: 10,    // risk premium: +1 point for every 10 points of debt/GDP above 50%
+  iEffAdj: 0.25,            // a quarter of the debt reprices each year
+
+  ei0: 30, eiPt: 5,         // EI benefits: 30B at the natural rate, +5B per point of unemployment above it
+  kDep: 0.05, kYield: 0.3, K0: 500,  // public capital: 5% depreciation; each 1B of capital adds 0.3B to potential
+
+  pitB: 0.5, citB: 0.185, gstB: 0.58, othR: 0.0405,  // tax bases as shares of GDP / consumption
+
+  D_1: 1306.1, iEff0: 4.6,  // federal debt end of 2025-26; average interest rate on it
+  pop: 40,                  // millions of Canadians
+
+  // Bank of Canada balance sheet in 2026 ($B) and its other tools
+  bonds0: 190, tbills0: 40, fxUS0: 86.4, govDep: 100, MB0: 250, cur0: 130,
+  qeRb: 0.25,               // each $100B of bonds held above 2026 lowers borrowing rates 0.25 points...
+  qe5: 0.3, qe10: 0.4,      // ...5- and 10-year bond yields 0.3 and 0.4 points...
+  qeTsx: 0.03,              // ...and lifts stock prices 3%
+  monJump: 0.5,             // each 1% of GDP bought directly from Ottawa adds 0.5 points to expected inflation that year
+  monAnchor: 0.08,          // and each 1% of GDP held loosens the anchor on expected inflation
+  C_target: 1884
+};
+
+const SPEND_KEYS = ["defence", "health", "infra", "other", "seniors"];
+const TAX_KEYS   = ["tp", "tc", "gst", "tariff"];
+
+// 2026-27 federal budget (program expenses 543B incl. 30B of EI; revenue 540B)
+const BUDGET2026 = {defence:55, health:120, infra:25, other:188, seniors:125, tp:14, tc:15, gst:5, tariff:1};
+
+const SHOCKS = [
+  {id:"none",      name:"No shock",                    desc:"A quiet year: nothing new hits the economy."},
+  {id:"tariffs",   name:"US tariffs on Canadian goods", desc:"The US slaps tariffs on Canadian exports. Exports fall and firms delay investment. Fades slowly.", X:-70, I:-20, rho:0.7},
+  {id:"oilcrash",  name:"Oil price crash",             desc:"World oil prices collapse. Energy exports and investment fall, but fuel gets cheaper.", X:-50, I:-30, cost:-1.0, rho:0.5},
+  {id:"oilboom",   name:"Oil price boom",              desc:"World oil prices surge. Energy exports and investment rise, and fuel costs jump.", X:50, I:30, cost:1.0, rho:0.5},
+  {id:"housing",   name:"Housing market bust",         desc:"House prices fall sharply. Households feel poorer and homebuilding drops.", C:-45, I:-40, rho:0.5},
+  {id:"confidence",name:"Consumer confidence surge",   desc:"Households feel optimistic about the future and spend more.", C:50, rho:0.5},
+  {id:"globalrec", name:"Global recession",            desc:"Our trading partners slump. Exports fall and world interest rates drop.", X:-60, rw:-1.0, rho:0.5},
+  {id:"supply",    name:"Supply chain crisis",         desc:"Shipping and input costs spike. Firms raise prices and can produce less.", cost:2.5, ystar:-0.01, rho:0.5},
+  {id:"ai",        name:"AI productivity boom",        desc:"New AI tools make workers more productive for good. Firms invest to adopt them.", ystarPerm:0.02, I:40, cost:-1.0, rho:0.5},
+  {id:"pandemic",  name:"Pandemic",                    desc:"A new virus shuts down travel and in-person spending, and disrupts production.", C:-90, I:-50, X:-40, ystar:-0.02, cost:0.5, rho:0.4}
+];
+const SHOCK = Object.fromEntries(SHOCKS.map(s => [s.id, s]));
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/* ---------- calibration: hit Canada-sized national accounts at baseline ---------- */
+(function calibrate(){
+  const b = BUDGET2026, Y = PAR.Ystar;
+  const Yd = Y - b.tp/100*PAR.pitB*Y - PAR.othR*Y + b.seniors + PAR.ei0;
+  PAR.C0 = PAR.C_target*(1 + PAR.mpc*PAR.gstB*b.gst/100) - PAR.mpc*Yd;
+  PAR.M0 = 1130 - PAR.mpm*Y;                          // imports 1,130B at baseline
+  const NX = PAR.X0 - PAR.M0 - PAR.mpm*Y;             // -35B
+  PAR.Gother = Y - PAR.C_target - PAR.I0 - (b.defence + b.health + b.infra + b.other) - NX;
+  const Ms0 = PAR.md0 + PAR.mdY*Y - PAR.mdI*2.75;
+  PAR.mm = Ms0/PAR.MB0;                               // money multiplier: money supply / monetary base
+  PAR.curShare = PAR.cur0/Ms0;                        // currency as a share of the money supply
+})();
+
+/* ---------- shocks: each card fades by rho a year; cost shocks hit prices once ---------- */
+function shockComps(active, t){
+  const c = {C:0, I:0, X:0, KI:0, rw:0, ystar:0, ystarPerm:0, cost:0};
+  for (const a of active){
+    const s = SHOCK[a.id], age = t - a.start;
+    if (!s || age < 0) continue;
+    const d = Math.pow(s.rho ?? 0.5, age);
+    for (const k of ["C","I","X","KI","rw","ystar"]) if (s[k]) c[k] += s[k]*d;
+    if (s.ystarPerm) c.ystarPerm += s.ystarPerm;
+    if (age === 0 && s.cost) c.cost += s.cost;
+  }
+  return c;
+}
+
+/* ---------- this year's starting conditions ---------- */
+function makeCtx(prev, plan, t){
+  const comps = shockComps(plan.active, t);
+  // the Bank's other tools this year
+  const mon    = plan.mon || {};
+  const qe     = Math.max(mon.qe || 0, -prev.bonds);              // can't sell bonds it doesn't hold
+  const fxi    = Math.min(mon.fxi || 0, prev.fxUS/prev.E);        // can't sell more US$ reserves than it holds
+  const direct = Math.max(0, mon.direct || 0);
+  const bonds = prev.bonds + qe, directStock = prev.direct + direct;
+  const qeEff = PAR.qeRb*(bonds - PAR.bonds0)/100;
+  const monShare = directStock/prev.nomGDP*100, monFlow = direct/prev.nomGDP*100;
+  const anchor = Math.max(0.2, PAR.anchor - PAR.monAnchor*monShare);
+  const piE   = anchor*PAR.piT + (1 - anchor)*prev.pi + PAR.monJump*monFlow;
+  const Pe    = prev.P*(1 + piE/100);
+  const Ptr   = 100*Math.pow(1 + PAR.piT/100, t);
+  const Ystar = PAR.Ystar + PAR.kYield*(prev.K - PAR.K0)
+              + PAR.Ystar*(comps.ystar + comps.ystarPerm - PAR.tarY*(plan.budget.tariff - PAR.tau0));
+  const RP    = PAR.rpSlope*Math.max(0, prev.debtRatio - PAR.rpStart);
+  const b     = plan.budget;
+  const tariffCost = PAR.tarCost*(b.tariff - prev.tariff);
+  return {t, comps, piE, Pe, Ptr, Ystar, RP, b, cost: comps.cost + tariffCost, tariffCost, prev,
+          qe, fxi, direct, bonds, directStock, qeEff, anchor, monFlow};
+}
+
+/* ---------- spending at a given output, price level and borrowing rate ---------- */
+function econ(x, Y, ph, rb){
+  const b = x.b, defl = x.Pe/100;                    // budgets are nominal; deflate by expected prices
+  const gapPct = (Y - x.Ystar)/x.Ystar*100;
+  const rReal  = rb - x.piE;
+  const EI     = PAR.ei0 - PAR.eiPt*PAR.okun*gapPct; // automatic stabilizer
+  const seniors= b.seniors/defl;
+  const PIT    = b.tp/100*PAR.pitB*Y, OTH = PAR.othR*Y;
+  const Yd     = Y - PIT - OTH + seniors + EI;
+  const C      = (PAR.C0 + x.comps.C - PAR.wealth*ph - PAR.cR*(rReal - PAR.rr0) + PAR.mpc*Yd)
+                 / (1 + PAR.mpc*PAR.gstB*b.gst/100);
+  const I      = PAR.I0 + x.comps.I - PAR.iR*(rReal - PAR.rr0) - PAR.iCorp*(b.tc - 15);
+  const Gfed   = (b.defence + b.health + b.infra + b.other)/defl;
+  const G      = Gfed + PAR.Gother;
+  // foreign exchange market: exports + inflows (demand for C$) = imports + outflows (supply of C$)
+  const dr   = rb - (PAR.rw + x.comps.rw);
+  const ret  = PAR.tarRet*(b.tariff - PAR.tau0), timp = PAR.tarImp*(b.tariff - PAR.tau0);
+  const num  = PAR.X0 + x.comps.X - ret + (PAR.FI0 - PAR.FO0) + x.comps.KI + x.fxi + 2*PAR.kR*dr
+               - PAR.M0 - PAR.mpm*Y + timp - 2*PAR.nxQ*ph;
+  const e    = num/(2*PAR.nxQ + 2*PAR.kE);           // % change in the dollar vs baseline
+  const q    = e + ph;                               // real exchange rate
+  const EX   = PAR.X0 + x.comps.X - ret - PAR.nxQ*q;
+  const IM   = PAR.M0 + PAR.mpm*Y + PAR.nxQ*q - timp;
+  const FI   = PAR.FI0 + x.comps.KI/2 + PAR.kR*dr - PAR.kE*e;
+  const FO   = PAR.FO0 - x.comps.KI/2 - PAR.kR*dr + PAR.kE*e;
+  const NX   = EX - IM;
+  return {Y, ph, rb, gapPct, rReal, EI, seniors, PIT, OTH, Yd, C, I, Gfed, G,
+          e, E: PAR.E0*(1 + e), EX, IM, NX, FI, FO, KI: FI - FO, OFF: x.fxi, AE: C + I + G + NX};
+}
+
+/* AD at a price level: income-expenditure equilibrium, Y = AE(Y) */
+function adY(x, ph, rb){
+  const a0 = econ(x, 0, ph, rb).AE, a1 = econ(x, 1000, ph, rb).AE;
+  const m = (a1 - a0)/1000;
+  return a0/(1 - m);
+}
+/* SRAS: linear below potential, steepening as output nears capacity */
+function srasPct(g){            // % price deviation from expected, for a gap g (fraction)
+  const G = PAR.gapMax, gc = 0.97*G;
+  if (g <= 0) return PAR.gamma*g*100;
+  const f = gg => PAR.gamma*gg/(1 - gg/G)*100;
+  return g <= gc ? f(g) : f(gc) + 5000*(g - gc);
+}
+function srasGap(z){            // inverse: the gap at which prices sit z% above expected
+  if (z <= 0) return z/100/PAR.gamma;
+  const G = PAR.gapMax, gc = 0.97*G, zc = srasPct(gc), zz = z/100;
+  return z <= zc ? zz/(PAR.gamma + zz/G) : gc + (z - zc)/5000;
+}
+const Psras = (x, Y) => x.Pe*(1 + srasPct((Y - x.Ystar)/x.Ystar)/100 + x.cost/100);
+const Ysras = (x, P) => x.Ystar*(1 + srasGap((P/x.Pe - 1 - x.cost/100)*100));
+
+/* short-run equilibrium: AD meets SRAS. h(Y) = AE - Y falls as Y rises, so bisect */
+function solveY(x, rb){
+  const h = Y => econ(x, Y, Psras(x, Y)/x.Ptr - 1, rb).AE - Y;
+  let lo = 0.1*x.Ystar, hi = (1 + 0.97*PAR.gapMax)*x.Ystar + 50;
+  for (let k = 0; k < 60; k++){ const mid = (lo + hi)/2; if (h(mid) > 0) lo = mid; else hi = mid; }
+  return (lo + hi)/2;
+}
+
+/* neutral borrowing rate: the rate at which demand equals potential output (loanable funds clears at Y*) */
+function neutralRb(x){
+  const ph = x.Pe*(1 + x.cost/100)/x.Ptr - 1;
+  const g = rb => econ(x, x.Ystar, ph, rb).AE - x.Ystar;
+  const r1 = 2, r2 = 8, g1 = g(r1), g2 = g(r2);
+  return r1 - g1*(r2 - r1)/(g2 - g1);
+}
+
+function outcomeAt(x, iPol){
+  const rb = iPol + PAR.sprP + x.RP - x.qeEff;
+  const Y  = solveY(x, rb);
+  const P  = Psras(x, Y);
+  const m  = econ(x, Y, P/x.Ptr - 1, rb);
+  return Object.assign(m, {P, pi: (P/x.prev.P - 1)*100, iPol});
+}
+
+/* ---------- the Bank of Canada on autopilot ---------- */
+// flexible inflation targeting with gradualism: the Bank moves halfway each year from last year's rate
+// toward neutral + 1.5 x (inflation - 2) + 0.5 x output gap, judged on this year's conditions
+const AUTO = {useNeutral: true, smooth: 0.5};
+function ruleTarget(iN, o){
+  return (AUTO.useNeutral ? iN : 2.75) + 1.5*(o.pi - PAR.piT) + 0.5*o.gapPct;
+}
+function autoRate(x, iN, iPrev){
+  const want = i => clamp(AUTO.smooth*iPrev + (1 - AUTO.smooth)*ruleTarget(iN, outcomeAt(x, i)), 0.25, 12);
+  let lo = 0.25, hi = 12;                       // i - want(i) rises with i, so bisect for the fixed point
+  for (let k = 0; k < 50; k++){
+    const mid = (lo + hi)/2;
+    if (mid - want(mid) > 0) hi = mid; else lo = mid;
+  }
+  return clamp(Math.round((lo + hi)/2*4)/4, 0.25, 12);   // the BoC moves in quarter points
+}
+
+/* ---------- run one year ---------- */
+// The Bank can buy a share of this year's deficit straight from Ottawa. The deficit depends a little on
+// what that does to inflation, so solve for the dollar amount by iterating (it settles in a few rounds).
+function runYear(prev, plan, t){
+  const pct = (plan.mon && plan.mon.directPct) || 0;
+  if (!pct) return runYearCore(prev, plan, t);
+  let guess = Math.max(0, -(prev.balance ?? -64))*pct/100, r;
+  for (let k = 0; k < 6; k++){
+    r = runYearCore(prev, Object.assign({}, plan, {mon: Object.assign({}, plan.mon, {direct: guess})}), t);
+    const want = Math.max(0, -r.balance)*pct/100;
+    if (Math.abs(want - guess) < 0.05) break;
+    guess = want;
+  }
+  r.directPct = pct;
+  return r;
+}
+function runYearCore(prev, plan, t){
+  const x = makeCtx(prev, plan, t);
+  const rbN = neutralRb(x);
+  const iN  = rbN - PAR.sprP - x.RP + x.qeEff;
+
+  let iPol;
+  if (plan.mode === "auto"){
+    // flexible inflation targeting, based on what the Bank saw last year:
+    // neutral estimate + 1.5 x (inflation - 2) + 0.5 x output gap
+    iPol = autoRate(x, iN, prev.iPol);
+  } else iPol = plan.i;
+
+  const o  = outcomeAt(x, iPol);
+  const fP = o.P/100, b = x.b, Y = o.Y;
+  const u  = PAR.un - PAR.okun*o.gapPct;
+  const Ms = fP*(PAR.md0 + PAR.mdY*Y - PAR.mdI*iPol);
+
+  // ---- federal budget, current dollars ----
+  const iG   = iPol + PAR.sprG + x.RP;
+  const iEff = prev.iEff + PAR.iEffAdj*(iG - prev.iEff);
+  const spend = {
+    defence: b.defence, health: b.health, infra: b.infra, other: b.other, seniors: b.seniors,
+    ei: o.EI*fP, interest: iEff/100*(prev.D - prev.direct)    // interest on debt the Bank holds comes back to Ottawa
+  };
+  const remit = iEff/100*prev.direct;
+  const rev = {
+    tp: o.PIT*fP, tc: b.tc/100*PAR.citB*Y*fP, gst: b.gst/100*PAR.gstB*o.C*fP,
+    tariff: b.tariff/100*o.IM*fP, other: o.OTH*fP
+  };
+  const totSpend = Object.values(spend).reduce((a, v) => a + v, 0);
+  const totRev   = Object.values(rev).reduce((a, v) => a + v, 0);
+  const balance  = totRev - totSpend;
+  const primary  = balance + spend.interest;
+  const D        = prev.D - balance;
+  const nomGDP   = Y*fP;
+  // cyclically adjusted: revenue and EI as if output were at potential
+  const scale = x.Ystar/Y;
+  const revStar = (rev.tp + rev.tc + rev.gst + rev.other)*scale + rev.tariff;
+  const cab = revStar - (totSpend - spend.ei + PAR.ei0*fP);
+
+  const K = (1 - PAR.kDep)*prev.K + b.infra/(x.Pe/100);
+
+  // ---- Bank of Canada balance sheet: T-bill trades (open market operations) keep the money supply at what the rate target needs ----
+  const fxUS = prev.fxUS - x.fxi*o.E, fxC = fxUS/o.E;
+  const currency = PAR.curShare*Ms, MBreq = Ms/PAR.mm;
+  let tbills = MBreq + PAR.govDep - x.bonds - x.directStock - fxC;
+  const tbOut = tbills < 0;
+  if (tbOut) tbills = 0;                              // no T-bills left to sell: the extra money stays in bank reserves
+  const reserves = tbills + x.bonds + x.directStock + fxC - currency - PAR.govDep;
+  const bs = {tbills, bonds: x.bonds, direct: x.directStock, fxC, fxUS, currency, reserves, govDep: PAR.govDep,
+              MB: currency + reserves, MBreq, omo: tbills - prev.tbills, tbOut};
+
+  return Object.assign(o, {
+    t, year: PAR.y0 + t, x, plan, iN, rbN, u, Ms,
+    P: o.P, Ystar: x.Ystar, piE: x.piE, RP: x.RP,
+    iG, iEff, spend, rev, totSpend, totRev, balance, primary, cab,
+    D, nomGDP, debtRatio: D/nomGDP, K, tariff: b.tariff,
+    remit, bs, bonds: x.bonds, direct: x.directStock, fxUS, tbills, qe: x.qe, fxi: x.fxi, directBuy: x.direct, qeEff: x.qeEff
+  });
+}
+
+/* ---------- 2026 baseline ---------- */
+function baselineYear(){
+  const pre = {P: 100/(1 + PAR.piT/100), pi: PAR.piT, D: PAR.D_1, iEff: PAR.iEff0, K: PAR.K0,
+               debtRatio: 0.40, tariff: BUDGET2026.tariff, nomGDP: PAR.Ystar/(1 + PAR.piT/100), E: PAR.E0,
+               bonds: PAR.bonds0, direct: 0, fxUS: PAR.fxUS0, tbills: PAR.tbills0};
+  return runYear(pre, {budget: Object.assign({}, BUDGET2026), mode: "manual", i: 2.75, active: []}, 0);
+}
+
+function indexBudget(b, f){
+  const o = Object.assign({}, b);
+  for (const k of SPEND_KEYS) o[k] = Math.round(b[k]*f*10)/10;
+  return o;
+}
+
+if (typeof module !== "undefined") module.exports = {PAR, BUDGET2026, SHOCKS, SHOCK, SPEND_KEYS, TAX_KEYS,
+  runYear, baselineYear, AUTO, autoRate, indexBudget, econ, adY, Psras, Ysras, srasPct, neutralRb, shockComps};
+
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const LEVERS = [
+  {k:"defence", grp:"spend", name:"Defence",                         min:0,  max:200, step:1,   fmt:v=>v.toFixed(1)},
+  {k:"health",  grp:"spend", name:"Health and social transfers",     min:0,  max:260, step:1,   fmt:v=>v.toFixed(1), tag:"to provinces, which spend it on health care and services"},
+  {k:"infra",   grp:"spend", name:"Infrastructure",                  min:0,  max:150, step:1,   fmt:v=>v.toFixed(1), tag:"also raises potential output two years later"},
+  {k:"other",   grp:"spend", name:"Other programs and operations",   min:0,  max:360, step:1,   fmt:v=>v.toFixed(1)},
+  {k:"seniors", grp:"spend", name:"Seniors and family benefits",     min:0,  max:300, step:1,   fmt:v=>v.toFixed(1), tag:"transfers: households spend only part of each dollar"},
+  {k:"tp",      grp:"tax",   name:"Personal income tax rate",        min:0,  max:100,  step:0.5, fmt:v=>v.toFixed(1)+"%"},
+  {k:"tc",      grp:"tax",   name:"Corporate income tax rate",       min:0,  max:100,  step:0.5, fmt:v=>v.toFixed(1)+"%"},
+  {k:"gst",     grp:"tax",   name:"GST rate",                        min:0,  max:100,  step:0.5, fmt:v=>v.toFixed(1)+"%"},
+  {k:"tariff",  grp:"tax",   name:"Average tariff on imports",       min:0,  max:100,  step:0.5, fmt:v=>v.toFixed(1)+"%", tag:"raises prices, invites retaliation, and costs some potential output"}
+];
+
+const MON_LEVERS = [
+  {k: "qe",     name: "Quantitative easing: buy (+) or sell (−) long-term assets", min: -150, max: 300, step: 5, fmt: v => fmtS(v, 0, "B").replace(/^\+0B$/, "0B"),
+   tag: "Buys bonds and other securities with new money. Lowers long-term rates and mortgages, and lifts stock prices. Most useful when the policy rate is stuck at 0.25%."},
+  {k: "fxi",    name: "Forex intervention: buy (+) or sell (−) Canadian dollars", min: -150, max: 150, step: 5, fmt: v => fmtS(v, 0, "B").replace(/^\+0B$/, "0B"),
+   tag: "Buying C$ spends US$ reserves and lifts the dollar; selling C$ adds to reserves and weakens it."},
+  {k: "directPct", rate: true, name: "Buy part of this year's deficit directly from Ottawa", min: 0, max: 100, step: 5, fmt: v => v.toFixed(0) + "%",
+   tag: "Share of the deficit the Bank buys with new money. Interest comes back to Ottawa, but inflation expectations rise."}
+];
+const VIEW = location.hash.indexOf("#g=") === 0;   // a shared, view-only copy of the class game
+const state = {};
+function freshState(){
+  Object.assign(state, {
+    history: [baselineYear()],
+    undo: [],
+    mode: "manual", iPlan: 2.75, shockId: "none", active: [], mon: {qe: 0, fxi: 0, directPct: 0},
+    budgetEffect: indexBudget(BUDGET2026, 1.02),   // passed last year: in effect for the year being planned
+    budgetNext:   indexBudget(BUDGET2026, 1.0404), // the sliders: next year's budget
+    perPerson: false
+  });
+}
+const cur   = () => state.history[state.history.length - 1];
+const prevR = () => state.history.length > 1 ? state.history[state.history.length - 2] : null;
+const planT = () => state.history.length;
+const yr    = t => PAR.y0 + t;
+
+/* ============================================================
+   FORMATTING
+   ============================================================ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fmtS(v, dp, suf){ suf = suf||""; const s = v > 0 ? "+" : (v < 0 ? "−" : ""); return s + Math.abs(v).toFixed(dp) + suf; }
+const n0 = v => Math.round(v).toLocaleString("en-CA");
+const neg = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+function num(v, dp, suf){ return `<b class="num">${v.toFixed(dp)}${suf||""}</b>`; }
+function mv(d, dp, suf, goodUp){
+  const cls = Math.abs(d) < 0.5*Math.pow(10,-dp) ? "" : ((d > 0) === (goodUp !== false) ? "up-t" : "down-t");
+  return `<span class="${cls}">${fmtS(d, dp, suf)}</span>`;
+}
+function listy(a){ return a.length < 2 ? (a[0]||"") : a.length === 2 ? a[0]+" and "+a[1] : a.slice(0,-1).join(", ")+", and "+a[a.length-1]; }
+const SUBS = "₀₁₂₃₄₅₆₇₈₉";
+
+/* ============================================================
+   SVG CHARTS
+   ============================================================ */
+let uid = 0;
+function niceTicks(lo, hi, n){
+  const raw = (hi - lo)/n, mag = Math.pow(10, Math.floor(Math.log10(raw))), norm = raw/mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10)*mag;
+  const out = []; for (let v = Math.ceil(lo/step)*step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function chart(c){
+  const W = c.W||440, H = c.H||290, ML = c.ML||52, MR = c.MR||16, MT = c.MT||30, MB = c.MB||40;
+  const PW = W - ML - MR, PH = H - MT - MB, id = "cp" + (++uid);
+  const sx = v => ML + (v - c.xMin)/(c.xMax - c.xMin)*PW;
+  const sy = v => MT + PH - (v - c.yMin)/(c.yMax - c.yMin)*PH;
+  const fx = c.fmtX || (v => v.toFixed(0)), fy = c.fmtY || (v => v.toFixed(0));
+  const ok = p => isFinite(p[0]) && isFinite(p[1]);
+  let s = "";
+  for (const v of niceTicks(c.xMin, c.xMax, c.nx||4)){
+    s += `<line x1="${sx(v)}" y1="${MT}" x2="${sx(v)}" y2="${MT+PH}" stroke="var(--line)" opacity=".55"/>`;
+    if (!c.noXTicks) s += `<text x="${sx(v)}" y="${MT+PH+15}" text-anchor="middle" class="tk">${esc(fx(v))}</text>`;
+  }
+  for (const [k, row] of (c.xRows||[]).entries()){          // extra x-axis rows: values on one line, label at its right end
+    const y = MT + PH + 15 + 16*(k + 1), g0 = row.f(c.xMin), g1 = row.f(c.xMax);
+    for (const gv of niceTicks(Math.min(g0, g1), Math.max(g0, g1), row.n||4))
+      s += `<text x="${sx(row.inv(gv))}" y="${y}" text-anchor="middle" class="tk" style="fill:${row.color};font-weight:600">${esc(row.fmt(gv))}</text>`;
+    s += `<text x="${ML+PW+10}" y="${y}" class="ax" style="fill:${row.color}">${esc(row.label)}</text>`;
+  }
+  for (const v of niceTicks(c.yMin, c.yMax, c.ny||4)){
+    if (sy(v) < MT + 10) continue;
+    s += `<line x1="${ML}" y1="${sy(v)}" x2="${ML+PW}" y2="${sy(v)}" stroke="var(--line)" opacity=".55"/>`;
+    s += `<text x="${ML-7}" y="${sy(v)+4}" text-anchor="end" class="tk">${esc(fy(v))}</text>`;
+  }
+  s += `<clipPath id="${id}"><rect x="${ML}" y="${MT}" width="${PW}" height="${PH}"/></clipPath><g clip-path="url(#${id})">`;
+  for (const b of (c.bands||[]))
+    s += `<rect x="${ML}" y="${sy(b.y2)}" width="${PW}" height="${sy(b.y1)-sy(b.y2)}" fill="${b.color}"/>`;
+  for (const e of (c.eqs||[])){
+    if (!ok([e.x,e.y]) || e.noGuide) continue;
+    s += `<line x1="${ML}" y1="${sy(e.y)}" x2="${sx(e.x)}" y2="${sy(e.y)}" stroke="${e.color}" stroke-width="1.1" stroke-dasharray="3 3" opacity=".7"/>`;
+    s += `<line x1="${sx(e.x)}" y1="${MT+PH}" x2="${sx(e.x)}" y2="${sy(e.y)}" stroke="${e.color}" stroke-width="1.1" stroke-dasharray="3 3" opacity=".7"/>`;
+  }
+  for (const h of (c.hlines||[])) if (isFinite(h.y))
+    s += `<line x1="${ML}" y1="${sy(h.y)}" x2="${ML+PW}" y2="${sy(h.y)}" stroke="${h.color}" stroke-width="${h.width||1.6}"${h.dash?` stroke-dasharray="${h.dash}"`:""}/>`;
+  for (const v of (c.vlines||[])) if (isFinite(v.x))
+    s += `<line x1="${sx(v.x)}" y1="${MT}" x2="${sx(v.x)}" y2="${MT+PH}" stroke="${v.color}" stroke-width="${v.width||2.2}"${v.dash?` stroke-dasharray="${v.dash}"`:""}/>`;
+  for (const a of (c.arrows||[])){
+    const x1 = sx(a.from), x2 = sx(a.to), y = sy(a.at);
+    if (!isFinite(x1) || !isFinite(x2) || Math.abs(x2 - x1) < 6) continue;
+    const d = x2 > x1 ? 1 : -1;
+    s += `<line x1="${x1}" y1="${y}" x2="${x2-d*4}" y2="${y}" stroke="${a.color}" stroke-width="1.6" opacity=".85"/>`;
+    s += `<path d="M ${x2} ${y} L ${x2-d*7} ${y-4} L ${x2-d*7} ${y+4} Z" fill="${a.color}" opacity=".85"/>`;
+  }
+  for (const r of (c.series||[])){
+    const pts = r.pts.filter(ok).map(p => `${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+    if (pts) s += `<polyline points="${pts}" fill="none" stroke="${r.color}" stroke-width="${r.width||2.2}"${r.dash?` stroke-dasharray="${r.dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  for (const p of (c.points||[])) if (ok([p.x,p.y]))
+    s += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="${p.r||3}" fill="${p.color}" opacity="${p.op||1}"/>`;
+  for (const e of (c.eqs||[])) if (ok([e.x,e.y]))
+    s += `<circle cx="${sx(e.x)}" cy="${sy(e.y)}" r="${e.r||4.3}" fill="${e.hollow?"var(--surface)":e.color}" stroke="${e.hollow?e.color:"var(--surface)"}" stroke-width="${e.hollow?2:1.6}"/>`;
+  s += `</g>`;
+  // labels outside the clip
+  const inBox = p => ok(p) && p[0] >= c.xMin && p[0] <= c.xMax && p[1] >= c.yMin && p[1] <= c.yMax;
+  for (const r of (c.series||[])){
+    if (!r.label) continue;
+    const vis = [];
+    for (let k = 0; k + 1 < r.pts.length; k++){ const cl = clipSeg(r.pts[k], r.pts[k+1], c); if (cl) vis.push(cl[0], cl[1]); }
+    if (!vis.length) continue;
+    const p = r.labelSide === "start" ? vis[0] : vis[vis.length - 1];
+    const nearR = sx(p[0]) > ML + PW - 50;
+    const anchor = nearR ? "end" : "start";
+    s += `<text x="${sx(p[0]) + (nearR ? -5 : 5)}" y="${sy(p[1]) + (r.labelDy ?? -6)}" text-anchor="${anchor}" class="cl" fill="${r.color}">${esc(r.label)}</text>`;
+  }
+  for (const v of (c.vlines||[])){
+    if (!v.label || !isFinite(v.x)) continue;
+    const nearR = sx(v.x) > ML + PW - 50;
+    s += `<text x="${sx(v.x) + (nearR ? -5 : 5)}" y="${v.labelBottom ? MT + PH - 6 : MT + (v.labelDy || 11)}" text-anchor="${nearR ? "end" : "start"}" class="cl" fill="${v.color}">${esc(v.label)}</text>`;
+  }
+  for (const h of (c.hlines||[])){
+    if (!h.label || !isFinite(h.y) || h.y < c.yMin || h.y > c.yMax) continue;
+    const left = h.labelSide === "left";
+    s += `<text x="${left ? ML + 5 : ML + PW - 4}" y="${sy(h.y) + (h.labelDy ?? -5)}" text-anchor="${left ? "start" : "end"}" class="cl" fill="${h.color}">${esc(h.label)}</text>`;
+  }
+  for (const p of (c.points||[])) if (p.label && inBox([p.x,p.y]))
+    s += `<text x="${sx(p.x) + (p.dx ?? 6)}" y="${sy(p.y) + (p.dy ?? -6)}" class="tk" style="font-weight:600" fill="${p.color}">${esc(p.label)}</text>`;
+  s += `<line x1="${ML}" y1="${MT-4}" x2="${ML}" y2="${MT+PH}" stroke="var(--ink-2)" stroke-width="1.3"/>`;
+  s += `<line x1="${ML}" y1="${MT+PH}" x2="${ML+PW+4}" y2="${MT+PH}" stroke="var(--ink-2)" stroke-width="1.3"/>`;
+  if (c.xLabel && c.xRows) s += `<text x="${ML+PW+10}" y="${MT+PH+15}" class="ax">${esc(c.xLabel)}</text>`;
+  else if (c.xLabel) s += `<text x="${ML+PW+4}" y="${MT+PH+31}" text-anchor="end" class="ax">${esc(c.xLabel)}</text>`;
+  if (c.yLabel) s += `<text x="2" y="11" class="ax">${esc(c.yLabel)}</text>`;     // top left, inside the chart
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.aria||"")}">${s}</svg>`;
+}
+const line2 = (f, lo, hi) => [f(lo), f(hi)];
+const lineN = (f, lo, hi, n) => Array.from({length: n + 1}, (_, k) => f(lo + (hi - lo)*k/n));
+function clipSeg(p, q, c){        // Liang-Barsky: the part of segment pq inside the plot box
+  if (![p[0],p[1],q[0],q[1]].every(isFinite)) return null;
+  let t0 = 0, t1 = 1; const dx = q[0] - p[0], dy = q[1] - p[1];
+  const P = [-dx, dx, -dy, dy], Q = [p[0] - c.xMin, c.xMax - p[0], p[1] - c.yMin, c.yMax - p[1]];
+  for (let i = 0; i < 4; i++){
+    if (P[i] === 0){ if (Q[i] < 0) return null; continue; }
+    const r = Q[i]/P[i];
+    if (P[i] < 0){ if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [[p[0] + t0*dx, p[1] + t0*dy], [p[0] + t1*dx, p[1] + t1*dy]];
+}
+function span(vals, padFrac, minSpan){
+  const v = vals.filter(isFinite); let lo = Math.min(...v), hi = Math.max(...v);
+  const mid = (lo + hi)/2, half = Math.max((hi - lo)/2*(1 + padFrac), minSpan/2);
+  return [mid - half, mid + half];
+}
+
+function readout(rows, n1, n2, single){
+  let h = single ? `<span class="rl"></span><span class="rh"></span><span class="rh">${n2}</span>`
+                 : `<span class="rl"></span><span class="rh">${n1}</span><span class="rh">${n2}</span>`;
+  for (const r of rows){
+    if (r === "rule"){ h += `<span class="rule2"></span>`; continue; }
+    const [label, v1, v2, f, tot] = r, t = tot ? " tot" : "";
+    h += `<span class="rl${t}">${esc(label)}</span><span class="rv c1${t}">${single || v1 == null ? "" : f(v1)}</span><span class="rv c2${t}">${f(v2)}</span>`;
+  }
+  return `<div class="readout">${h}</div>`;
+}
+const f0 = v => n0(v), f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), f3 = v => v.toFixed(3), pc = v => v.toFixed(2)+"%", pc1 = v => v.toFixed(1)+"%";
+
+/* ---------- curve helpers built from a year's record ---------- */
+const phOf = (r, P) => P/r.x.Ptr - 1;
+function adCurve(r){ // Y as a function of P along this year's AD
+  const y1 = adY(r.x, phOf(r, r.P*0.85), r.rb), y2 = adY(r.x, phOf(r, r.P*1.15), r.rb);
+  return P => y1 + (y2 - y1)*(P - r.P*0.85)/(r.P*0.3);
+}
+function lfAt(r, rb, atPotential){
+  const Y = atPotential ? r.Ystar : r.Y;
+  const ph = atPotential ? r.x.Pe*(1 + r.x.cost/100)/r.x.Ptr - 1 : phOf(r, r.P);
+  const m = econ(r.x, Y, ph, rb);
+  const S = Y - m.C - m.G;                       // national saving
+  return {I: m.I, S, KI: m.KI + m.OFF, supply: S + m.KI + m.OFF};
+}
+function fxAt(r, E){
+  const x = r.x, b = x.b, e = E/PAR.E0 - 1, ph = phOf(r, r.P);
+  const dr = r.rb - (PAR.rw + x.comps.rw), q = e + ph;
+  const ret = PAR.tarRet*(b.tariff - PAR.tau0), timp = PAR.tarImp*(b.tariff - PAR.tau0);
+  const EX = PAR.X0 + x.comps.X - ret - PAR.nxQ*q;
+  const IM = PAR.M0 + PAR.mpm*r.Y + PAR.nxQ*q - timp;
+  const FI = PAR.FI0 + x.comps.KI/2 + PAR.kR*dr - PAR.kE*e;
+  const FO = PAR.FO0 - x.comps.KI/2 - PAR.kR*dr + PAR.kE*e;
+  return {D: EX + FI + x.fxi, S: IM + FO};
+}
+function aeLine(r){
+  const ph = phOf(r, r.P);
+  const a0 = econ(r.x, 0, ph, r.rb).AE, a1 = econ(r.x, 1000, ph, r.rb).AE;
+  return {A: a0, m: (a1 - a0)/1000};
+}
+
+/* ============================================================
+   THE CHARTS
+   ============================================================ */
+function marketCharts(a, b){
+  const C1 = "var(--p1)", C2 = "var(--p2)", NT = "var(--lras)", d1 = "6 4";
+  const single = !a, n1 = a ? String(a.year) : "", n2 = String(b.year);
+  const recs = single ? [b] : [a, b];
+  const out = [];
+
+  /* money market */
+  {
+    const md = (r, i) => r.P/100*(PAR.md0 + PAR.mdY*r.Y - PAR.mdI*i);
+    const yMax = Math.max(8, ...recs.map(r => r.iPol + 3), ...recs.map(r => r.iN + 2));
+    const [xMin, xMax] = span(recs.flatMap(r => [md(r, 0), md(r, yMax)]), 0.08, 200);
+    const ser = [], vl = [], hl = [], eqs = [];
+    if (!single){
+      ser.push({pts: line2(i => [md(a, i), i], 0, yMax), color: C1, dash: d1, width: 1.8});
+      vl.push({x: a.Ms, color: C1, dash: d1, width: 1.8});
+      eqs.push({x: a.Ms, y: a.iPol, color: C1});
+    }
+    ser.push({pts: line2(i => [md(b, i), i], 0, yMax), color: "var(--ink-2)", width: 2, label: "Money demand", labelDy: 14});
+    vl.push({x: b.Ms, color: C2, label: "Mˢ"});
+    hl.push({y: b.iN, color: NT, dash: "2 4", width: 2, label: "Neutral " + b.iN.toFixed(2) + "%", labelSide: "right"});
+    eqs.push({x: b.Ms, y: b.iPol, color: C2});
+    out.push({
+      title: "Money market",
+      sub: "The rate here is the overnight rate: what banks charge each other for one-night loans, and the rate the Bank targets. The Bank supplies whatever money is needed to hold it (open market operations). Higher prices or output shift money demand right.",
+      svg: chart({xMin, xMax, yMin: 0, yMax, xLabel: "Money ($B)", yLabel: "Overnight rate (%)", series: ser, vlines: vl, hlines: hl, eqs,
+                  arrows: single ? [] : [{at: yMax*0.9, from: a.Ms, to: b.Ms, color: C2}], aria: "Money market"}),
+      ro: readout([["Policy rate", a?.iPol, b.iPol, pc], ["Neutral policy rate", a?.iN, b.iN, pc],
+                   ["Money supply ($B)", a?.Ms, b.Ms, f0], ["Monetary base ($B)", a?.bs.MB, b.bs.MB, f0],
+                   ["T-bills bought (+) or sold (−) ($B)", a?.bs.omo, b.bs.omo, v => fmtS(Math.round(v), 0, "")]], n1, n2, single)
+    });
+  }
+
+  /* loanable funds */
+  {
+    const yMax = Math.max(10, ...recs.map(r => r.rb + 3), ...recs.map(r => r.rbN + 2.5));
+    const pts = [];
+    for (const r of recs) for (const rb of [0.5, yMax]){
+      const L = lfAt(r, rb, false), Lp = lfAt(r, rb, true); pts.push(L.I, L.supply, Lp.supply);
+    }
+    const [xMin, xMax] = span(pts, 0.04, 200);
+    const ser = [], eqs = [];
+    if (!single){
+      ser.push({pts: line2(rb => [lfAt(a, rb).I, rb], 0, yMax), color: C1, dash: d1, width: 1.8});
+      ser.push({pts: line2(rb => [lfAt(a, rb).supply, rb], 0, yMax), color: C1, dash: d1, width: 1.8});
+      eqs.push({x: a.I, y: a.rb, color: C1});
+    }
+    const potDiff = Math.abs(lfAt(b, yMax, true).supply - lfAt(b, yMax).supply) > 0.04*(xMax - xMin);
+    ser.push({pts: line2(rb => [lfAt(b, rb, true).supply, rb], 0, yMax), color: NT, dash: "2 4", width: 2, label: potDiff ? "S at potential" : "", labelDy: 14});
+    ser.push({pts: line2(rb => [lfAt(b, rb).I, rb], 0, yMax), color: C2, label: "Demand (investment)", labelDy: 14});
+    ser.push({pts: line2(rb => [lfAt(b, rb).supply, rb], 0, yMax), color: "var(--ink-2)", width: 2, label: "Supply"});
+    eqs.push({x: lfAt(b, b.rbN, true).I, y: b.rbN, color: NT, hollow: true, noGuide: true});
+    eqs.push({x: b.I, y: b.rb, color: C2});
+    const L = r => { const fP = r.P/100, gov = r.balance/fP, l = lfAt(r, r.rb); return {priv: l.S - gov, gov, KI: l.KI, sup: l.supply, I: l.I}; };
+    const La = a ? L(a) : null, Lb = L(b);
+    out.push({
+      title: "Loanable funds",
+      sub: "The rate here is the borrowing rate households and firms pay: the overnight rate plus a 2.2 point bank spread, plus any risk premium, less any QE effect. Saving plus foreign funds meet investment at that rate. Where the dotted supply crosses demand is the neutral rate, where it would settle with output at potential.",
+      svg: chart({xMin, xMax, yMin: 0, yMax, xLabel: "Funds ($B, 2026 dollars)", yLabel: "Borrowing rate (%)", series: ser, eqs, aria: "Loanable funds market"}),
+      ro: readout([["Private saving", La?.priv, Lb.priv, f0], ["Government saving (balance)", La?.gov, Lb.gov, f0],
+                   ["Net capital inflow", La?.KI, Lb.KI, f0], "rule", ["Supply of funds", La?.sup, Lb.sup, f0, true],
+                   ["Investment", La?.I, Lb.I, f0, true], ["Borrowing rate", a?.rb, b.rb, pc], ["Neutral borrowing rate", a?.rbN, b.rbN, pc]], n1, n2, single)
+    });
+  }
+
+  /* foreign exchange */
+  {
+    const Es = recs.map(r => r.E);
+    const yMin = Math.min(...Es) - 0.09, yMax = Math.max(...Es) + 0.09;
+    const pts = recs.flatMap(r => [fxAt(r, yMin).D, fxAt(r, yMax).D, fxAt(r, yMin).S, fxAt(r, yMax).S]);
+    const [xMin, xMax] = span(pts, 0.02, 200);
+    const ser = [], eqs = [];
+    if (!single){
+      ser.push({pts: line2(E => [fxAt(a, E).D, E], yMin, yMax), color: C1, dash: d1, width: 1.8});
+      ser.push({pts: line2(E => [fxAt(a, E).S, E], yMin, yMax), color: C1, dash: d1, width: 1.8});
+      eqs.push({x: fxAt(a, a.E).D, y: a.E, color: C1});
+    }
+    ser.push({pts: line2(E => [fxAt(b, E).D, E], yMin, yMax), color: C2, label: "Demand for C$", labelDy: 14});
+    ser.push({pts: line2(E => [fxAt(b, E).S, E], yMin, yMax), color: "var(--ink-2)", width: 2, label: "Supply of C$", labelSide: "start", labelDy: -6});
+    eqs.push({x: fxAt(b, b.E).D, y: b.E, color: C2});
+    out.push({
+      title: "Foreign exchange",
+      sub: "Demand for C$ comes from exports and money flowing in; supply from imports and money flowing out. Higher Canadian rates pull money in and lift the dollar.",
+      svg: chart({xMin, xMax, yMin, yMax, xLabel: "C$ traded ($B)", yLabel: "US$ per C$", fmtY: v => v.toFixed(2), series: ser, eqs, aria: "Foreign exchange market"}),
+      ro: readout([["Exchange rate (US$ per C$)", a?.E, b.E, f3], ["Exports", a?.EX, b.EX, f0], ["Imports", a?.IM, b.IM, f0],
+                   "rule", ["Net exports", a?.NX, b.NX, f0, true], ["Net private capital inflow", a?.KI, b.KI, f0],
+                   ["Bank of Canada buys C$ (+) / sells (−)", a?.fxi, b.fxi, v => fmtS(Math.round(v), 0, "")], ["Foreign reserves (US$B)", a?.fxUS, b.fxUS, f0]], n1, n2, single)
+    });
+  }
+
+  return out;
+}
+
+function bsCards(a, b){
+  const single = !a, n1 = a ? String(a.year) : "", n2 = String(b.year);
+  const out = [];
+  /* Bank of Canada balance sheet */
+  {
+    const B = r => r.bs, v = (r, k) => r ? n0(B(r)[k]) : "";
+    const row = (lab, k, cls) => `<span class="l ${cls||""}">${lab}</span><span class="v v1 ${cls||""}">${single ? "" : v(a, k)}</span><span class="v v2 ${cls||""}">${v(b, k)}</span>`;
+    const tot = r => r ? n0(B(r).tbills + B(r).bonds + B(r).direct + B(r).fxC) : "";
+    const ops = [];
+    const om = b.bs.omo;
+    if (Math.abs(om) >= 0.5) ops.push(`${om > 0 ? "bought" : "sold"} $${n0(Math.abs(om))}B of T-bills to hold the rate (open market ${om > 0 ? "purchase" : "sale"})`);
+    if (Math.abs(b.qe) >= 0.5) ops.push(`${b.qe > 0 ? "bought" : "sold"} $${n0(Math.abs(b.qe))}B of long-term assets (${b.qe > 0 ? "quantitative easing" : "quantitative tightening"})`);
+    if (Math.abs(b.fxi) >= 0.5) ops.push(`${b.fxi > 0 ? "bought" : "sold"} $${n0(Math.abs(b.fxi))}B of Canadian dollars in the forex market`);
+    if (b.directBuy >= 0.5) ops.push(`bought $${n0(b.directBuy)}B of new debt straight from Ottawa`);
+    const hd = `<span class="h"></span><span class="h" style="text-align:right">${single ? "" : n1}</span><span class="h" style="text-align:right">${n2}</span>`;
+    out.push({
+      title: "Bank of Canada balance sheet",
+      sub: "What the Bank owns (assets) and owes (liabilities), $B. Every tool shows up here. The monetary base is currency plus bank reserves.",
+      svg: `<div class="bsgrid">${hd}
+        <span class="h" style="grid-column:1/-1">Assets</span>
+        ${row("Treasury bills", "tbills")}${row("QE assets (bonds and other securities)", "bonds")}${row("Debt bought directly from Ottawa", "direct")}${row("Foreign reserves, in C$", "fxC")}
+        <span class="l tot">Total assets</span><span class="v v1 tot">${single ? "" : tot(a)}</span><span class="v v2 tot">${tot(b)}</span>
+        <span class="h" style="grid-column:1/-1">Liabilities</span>
+        ${row("Currency in circulation", "currency")}${row("Bank reserves", "reserves")}${row("Government deposits", "govDep")}
+        <span class="l tot">Total liabilities</span><span class="v v1 tot">${single ? "" : tot(a)}</span><span class="v v2 tot">${tot(b)}</span>
+        <span class="h" style="grid-column:1/-1">Money</span>
+        ${row("Monetary base (currency + reserves)", "MB", "tot")}
+        <span class="l">Money supply</span><span class="v v1">${single ? "" : n0(a.Ms)}</span><span class="v v2">${n0(b.Ms)}</span>
+        <span class="l">Money multiplier (money ÷ base)</span><span class="v v1">${single ? "" : (a.Ms/a.bs.MB).toFixed(2)}</span><span class="v v2">${(b.Ms/b.bs.MB).toFixed(2)}</span>
+        <span class="ops">${ops.length ? `<b>In ${b.year} the Bank</b> ${listy(ops)}.` : `<b>In ${b.year}</b> the Bank made no trades.`}${b.bs.tbOut ? " It ran out of T-bills to sell, so the extra money piled up as bank reserves." : ""}</span>
+      </div>`,
+      ro: ""
+    });
+  }
+  return out;
+}
+
+function outputCharts(a, b){
+  const C1 = "var(--p1)", C2 = "var(--p2)", NT = "var(--lras)", d1 = "6 4";
+  const single = !a, n1 = a ? String(a.year) : "", n2 = String(b.year);
+  const recs = single ? [b] : [a, b];
+  const s1 = a ? "'" + String(a.year).slice(2) : "", s2 = "'" + String(b.year).slice(2);
+  const out = [];
+
+  /* AD-AS with Okun's law underneath */
+  {
+    const [yMin, yMax] = span(recs.flatMap(r => [r.P, r.x.Pe]), 0.6, 14);
+    const ads = recs.map(adCurve);
+    const xs = recs.flatMap((r, k) => [ads[k](yMin), ads[k](yMax), r.Ystar, r.Y]);
+    const [xMin, xMax] = span(xs.concat(recs.map(r => Ysras(r.x, yMin)), recs.map(r => Ysras(r.x, yMax))).filter(v => Math.abs(v - b.Ystar) < 0.12*b.Ystar), 0.05, 250);
+    const ser = [], vl = [], eqs = [], arrows = [];
+    if (!single){
+      ser.push({pts: line2(P => [ads[0](P), P], yMin, yMax), color: C1, dash: d1, width: 1.8, label: "AD" + s1, labelDy: 14});
+      ser.push({pts: lineN(P => [Ysras(a.x, P), P], yMin, yMax, 40), color: C1, dash: d1, width: 1.8, label: "SRAS" + s1, labelDy: 14});
+      if (Math.abs(a.Ystar - b.Ystar) > 1) vl.push({x: a.Ystar, color: C1, dash: "2 4", width: 1.8});
+      eqs.push({x: a.Y, y: a.P, color: C1});
+    }
+    const B = ads[ads.length - 1];
+    ser.push({pts: line2(P => [B(P), P], yMin, yMax), color: C2, label: "AD" + s2});
+    ser.push({pts: lineN(P => [Ysras(b.x, P), P], yMin, yMax, 40), color: "var(--ink-2)", width: 2.2, label: "SRAS" + s2});
+    vl.push({x: b.Ystar, color: NT, dash: "2 4", width: 2.2, label: "LRAS", labelBottom: true});
+    eqs.push({x: b.Y, y: b.P, color: C2});
+    const gapOf = Y => (Y - b.Ystar)/b.Ystar*100;
+    const svg1 = chart({xMin, xMax, yMin, yMax, H: 350, MB: 66, MR: 100, nx: 5, xLabel: "Real GDP ($B)", yLabel: "Price level", series: ser, vlines: vl, eqs, aria: "AD-AS",
+      xRows: [{f: gapOf, inv: g => b.Ystar*(1 + g/100), fmt: v => fmtS(v, 0, "%"), label: "Output gap", color: "var(--accent)"},
+              {f: Y => PAR.un - PAR.okun*gapOf(Y), inv: u => b.Ystar*(1 + (PAR.un - u)/PAR.okun/100), fmt: v => v.toFixed(Number.isInteger(v) ? 0 : 1) + "%", label: "Unemployment", color: "var(--c6)"}]});
+    out.push({
+      title: "Aggregate demand and supply",
+      sub: "Where AD meets SRAS sets this year's real GDP and price level. Last year's output gap moves wages, which shifts SRAS this year.",
+      svg: svg1,
+      ro: readout([["Real GDP ($B)", a?.Y, b.Y, f0], ["Potential GDP ($B)", a?.Ystar, b.Ystar, f0], ["Output gap", a?.gapPct, b.gapPct, pc1],
+                   "rule", ["Price level", a?.P, b.P, f1], ["Inflation", a?.pi, b.pi, pc1, true], ["Unemployment", a?.u, b.u, pc1, true]], n1, n2, single)
+    });
+  }
+
+  /* income-expenditure model */
+  {
+    const L = recs.map(aeLine);
+    const [lo, hi] = span(recs.map(r => r.Y), 0.5, 900);
+    const ser = [{pts: [[lo, lo], [hi, hi]], color: "var(--ink-3)", width: 1.5, dash: "4 4", label: "45°"}];
+    if (!single) ser.push({pts: line2(Y => [Y, L[0].A + L[0].m*Y], lo, hi), color: C1, dash: d1, width: 1.8, label: "AE" + s1, labelSide: "start", labelDy: -8});
+    const Lb = L[L.length - 1];
+    ser.push({pts: line2(Y => [Y, Lb.A + Lb.m*Y], lo, hi), color: C2, label: "AE" + s2});
+    const mult = r => 1/(1 - aeLine(r).m);
+    const mpcEff = r => PAR.mpc/(1 + PAR.mpc*PAR.gstB*r.x.b.gst/100);
+    const mpmEff = PAR.mpm*(2*PAR.kE)/(2*PAR.nxQ + 2*PAR.kE);
+    const tEff = r => 1 - (aeLine(r).m + mpmEff)/mpcEff(r);   // income taxes plus EI clawed back as income rises
+    out.push({
+      title: "Income-expenditure model",
+      sub: "Equilibrium is where planned spending (C + I + G + X − M) equals output, on the 45° line. A shift in planned spending moves GDP by the multiplier. The economy is assumed to always be in income-expenditure equilibrium, so real GDP here is the same as in AD-AS.",
+      svg: chart({xMin: lo, xMax: hi, yMin: lo, yMax: hi, xLabel: "Real GDP ($B)", yLabel: "Planned spending", series: ser,
+        eqs: (single ? [] : [{x: a.Y, y: a.Y, color: C1}]).concat([{x: b.Y, y: b.Y, color: C2}]), aria: "Keynesian cross"}),
+      ro: readout([["Consumption (C)", a?.C, b.C, f0], ["+ Investment (I)", a?.I, b.I, f0], ["+ Government purchases (G)", a?.G, b.G, f0],
+                   ["+ Exports (X)", a?.EX, b.EX, f0], ["− Imports (M)", a?.IM, b.IM, f0], "rule",
+                   ["= Real GDP (Y)", a ? a.C + a.I + a.G + a.EX - a.IM : null, b.C + b.I + b.G + b.EX - b.IM, f0, true], "rule",
+                   ["MPC (after GST)", a ? mpcEff(a) : null, mpcEff(b), f2], ["Net tax rate, t (taxes and EI)", a ? tEff(a) : null, tEff(b), f2],
+                   ["MPM (after the dollar adjusts)", a ? mpmEff : null, mpmEff, f2], "rule",
+                   ["Multiplier", a ? mult(a) : null, mult(b), f2, true]], n1, n2, single)
+    });
+  }
+  return out;
+}
+
+function renderCards(el, cards){
+  el.innerHTML = cards.map(c => `<section class="card"><h3>${esc(c.title)}</h3>${c.sub ? `<p class="sub">${esc(c.sub)}</p>` : ""}${c.svg}${c.ro}</section>`).join("");
+}
+
+/* ============================================================
+   INTEREST RATES, COST OF LIVING, STOCKS AND HOUSING (display only)
+   ============================================================ */
+const LR_RATE = 2.75;     // where markets expect the policy rate to settle in the long run
+function ratesOf(r){
+  const i = r.iPol, rp = r.RP, dpe = r.piE - PAR.piT, qe = (r.bonds - PAR.bonds0)/100;   // QE holdings above 2026, per $100B
+  const g5  = 0.45*i + 0.55*LR_RATE + 0.5 + rp + 0.3*dpe - PAR.qe5*qe;
+  const g10 = 0.25*i + 0.75*LR_RATE + 0.7 + rp + 0.5*dpe - PAR.qe10*qe;
+  const prime = i + PAR.sprP + rp;
+  return {policy: i, savings: Math.max(0.05, i - 0.75), gic: Math.max(0.1, i + 0.3), g5, g10,
+          prime, variable: prime - 0.6, fixed5: g5 + 1.6, heloc: prime + 0.5, car: prime + 1.0,
+          business: prime + 1.5, card: 20.99, realPrime: prime - r.piE};
+}
+const RATE_ROWS = [
+  ["policy",   "Bank of Canada policy rate",       "The overnight rate the Bank targets", "var(--c7)"],
+  ["savings",  "High-interest savings account",    "A little below the policy rate"],
+  ["gic",      "1-year GIC",                       "Today's short rates, locked in for a year"],
+  ["g5",       "5-year Government of Canada bond", "Expected policy rates over 5 years, plus a premium", "var(--c3)"],
+  ["g10",      "10-year Government of Canada bond","Mostly where markets expect rates to settle"],
+  ["prime",    "Prime rate",                       "Policy rate + 2.2: the base for bank loans", "var(--c4)"],
+  ["variable", "Variable-rate mortgage",           "Prime − 0.6: moves with every Bank decision"],
+  ["fixed5",   "5-year fixed mortgage",            "5-year bond + 1.6: follows longer-term rates", "var(--c1)"],
+  ["heloc",    "Home equity line of credit",       "Prime + 0.5"],
+  ["car",      "Car loan",                         "Prime + 1.0"],
+  ["business", "Small business loan",              "Prime + 1.5"],
+  ["card",     "Credit card",                      "Barely moves with policy"],
+  ["realPrime","Real prime rate",                  "Prime minus expected inflation: the real cost of borrowing"]
+];
+const yearSpan = () => { const H = state.history; return [H[0].year - 0.3, Math.max(H[0].year + 5, H[H.length - 1].year) + 0.3]; };
+function yearChart(series, o){
+  const [x0, x1] = yearSpan();
+  const [lo, hi] = span(series.flatMap(s => s.pts.map(p => p[1])), 0.25, o.minSpan);
+  return chart({xMin: x0, xMax: x1, yMin: o.floor0 ? Math.max(0, lo) : lo, yMax: hi, H: o.H || 230, W: o.W || 440, xLabel: "Year", yLabel: o.yLabel,
+    fmtX: v => Number.isInteger(v) ? String(v) : "", fmtY: o.fmtY, nx: 5,
+    series: series.map(s => ({pts: s.pts, color: s.color, width: 2.2})),
+    points: series.flatMap(s => s.pts.map((p, k) => ({x: p[0], y: p[1], color: s.color, r: k === s.pts.length - 1 ? 4 : 2.6}))), aria: o.aria || ""});
+}
+const legend = series => `<div class="lgd">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`;
+
+function buildRates(){
+  const H = state.history, cols = H.slice(-8), last = cols.length - 1;
+  let h = `<thead><tr><th style="text-align:left">Rate, %</th><th></th>${cols.map(r => `<th>${r.year}</th>`).join("")}</tr></thead><tbody>`;
+  for (const [k, lab, note] of RATE_ROWS)
+    h += `<tr class="${k === "policy" || k === "prime" || k === "fixed5" ? "key" : ""}"><th>${esc(lab)}</th><td class="rd">${esc(note)}</td>${cols.map((r, i) => `<td class="${i === last ? "cur" : ""}">${ratesOf(r)[k].toFixed(2)}</td>`).join("")}</tr>`;
+  h += `</tbody>`;
+  const ser = RATE_ROWS.filter(r => r[3]).map(([k, lab, , col]) => ({name: lab, color: col, pts: H.map(r => [r.year, ratesOf(r)[k]])}));
+  ser.push({name: "High-interest savings account", color: "var(--r1)", pts: H.map(r => [r.year, ratesOf(r).savings])});
+  const b = cur();
+  document.getElementById("rates").innerHTML = `
+    <h3 style="margin:0 0 4px">Interest rates across the economy</h3>
+    <p class="sub" style="margin:0 0 10px;font-size:12.5px;color:var(--ink-3)">Short-term rates move one for one with the Bank. Long-term rates and fixed mortgages move less, because they depend on where rates are expected to go.${b.RP > 0.01 ? ` Lenders are adding a ${b.RP.toFixed(2)} point risk premium because federal debt is above 50% of GDP.` : ""}</p>
+    <div class="tblwrap"><table class="bt">${h}</table></div>
+    <p class="mini-title" style="margin-top:14px">Key rates over time</p>${legend(ser)}
+    ${yearChart(ser, {yLabel: "%", fmtY: v => v.toFixed(0), minSpan: 4, floor0: true, W: 900, H: 300, aria: "Interest rates over time"})}`;
+}
+
+/* cost of living: made-up prices that move with the economy */
+const SHOCK_PRICES = {
+  oilboom:   {gas: .30, heat: .20, groc: .02, tsx: .06},
+  oilcrash:  {gas: -.30, heat: -.20, groc: -.01, tsx: -.10},
+  supply:    {groc: .08, laptop: .12, car: .10, coffee: .06, tsx: -.06},
+  pandemic:  {groc: .05, rent: -.04, laptop: .08, car: .08, gas: -.20, tsx: -.15, home: .06},
+  housing:   {rent: .02, home: -.15, tsx: -.05},
+  confidence:{rent: .02, tsx: .06, home: .04},
+  globalrec: {gas: -.15, heat: -.08, tsx: -.12},
+  tariffs:   {tsx: -.08, home: -.02},
+  ai:        {laptop: -.10, tsx: .15}
+};
+function shockParts(r, key){
+  const out = [];
+  for (const a of (r.plan.active || [])){
+    const fx = SHOCK_PRICES[a.id], age = r.t - a.start;
+    if (!fx || !fx[key] || age < 0) continue;
+    out.push([SHOCK[a.id].name, 1 + fx[key]*Math.pow(SHOCK[a.id].rho ?? 0.5, age)]);
+  }
+  return out;
+}
+const mPay = R => { const i = R/1200; return i/(1 - Math.pow(1 + i, -300)); };   // monthly payment per $, 25-year amortization
+const ITEMS = [
+  {k: "gas",    name: "Gasoline",                     unit: "per litre",                     base: 1.55,  dp: 2, fx: 0.6},
+  {k: "groc",   name: "Groceries, family of four",    unit: "per month",                     base: 1150,  dp: 0, fx: 0.25, tar: 0.3},
+  {k: "rent",   name: "Rent, one-bedroom apartment",  unit: "per month",                     base: 1850,  dp: 0, rent: true},
+  {k: "mort",   name: "Mortgage payment",             unit: "per month on $500,000, 5-year fixed", dp: 0, mort: true},
+  {k: "heat",   name: "Heating and electricity",      unit: "per month",                     base: 260,   dp: 0, fx: 0.3},
+  {k: "coffee", name: "Café coffee",                  unit: "per cup",                       base: 5.25,  dp: 2, fx: 0.2},
+  {k: "laptop", name: "Imported laptop",              unit: "",                              base: 1500,  dp: 0, fx: 1, tar: 1, foreign: true},
+  {k: "car",    name: "Imported new car",             unit: "",                              base: 45000, dp: 0, fx: 0.8, tar: 0.8, foreign: true}
+];
+function itemFactors(it, r){
+  const F = {}, q0 = ratesOf(state.history[0]), q = ratesOf(r);
+  if (it.mort){ F["Mortgage rates"] = mPay(q.fixed5)/mPay(q0.fixed5); return F; }
+  if (it.foreign) F["Foreign prices"] = Math.pow(1 + PAR.piT/100, r.t); else F["Prices overall"] = r.P/100;
+  if (it.fx) F["The dollar"] = Math.pow(PAR.E0/r.E, it.fx);
+  if (it.tar) F["Tariffs"] = 1 + it.tar*(r.tariff - PAR.tau0)/100;
+  if (it.rent){ F["The economy"] = 1 + 0.006*r.gapPct; F["Mortgage rates"] = 1 + 0.015*(q.fixed5 - q0.fixed5); }
+  for (const [name, m] of shockParts(r, it.k)) F[name] = (F[name] || 1)*m;
+  return F;
+}
+const itemBase = it => it.mort ? 500000*mPay(ratesOf(state.history[0]).fixed5) : it.base;
+const prod = F => Object.values(F).reduce((p, f) => p*f, 1);
+const money$ = (v, dp) => "$" + v.toLocaleString("en-CA", {minimumFractionDigits: dp, maximumFractionDigits: dp});
+function drivers(Fb, Fa, max){
+  const shockNames = new Set(SHOCKS.map(s => s.name));
+  const out = [];
+  for (const k of new Set([...Object.keys(Fb), ...Object.keys(Fa || {})])){
+    const d = ((Fb[k] || 1)/((Fa && Fa[k]) || 1) - 1)*100;
+    if (Math.abs(d) < 0.3) continue;
+    const name = k === "The dollar" ? (d > 0 ? "weaker dollar" : "stronger dollar")
+               : shockNames.has(k) ? k : k.charAt(0).toLowerCase() + k.slice(1);
+    out.push([d, name]);
+  }
+  out.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0]));
+  return out.slice(0, max || 3).map(([d, n]) => `${fmtS(d, 1, "%")} ${esc(n)}`).join(" · ");
+}
+function buildCol(){
+  const H = state.history, b = cur(), a = prevR();
+  const cards = ITEMS.map(it => {
+    const Fb = itemFactors(it, b), vb = itemBase(it)*prod(Fb);
+    let ch = "2026 baseline", why = "";
+    if (a){
+      const Fa = itemFactors(it, a), va = itemBase(it)*prod(Fa), d = (vb/va - 1)*100;
+      ch = Math.abs(d) < 0.05 ? "no change vs " + a.year : `<span class="${d > 0 ? "up-bad" : "down-good"}">${fmtS(d, 1, "%")}</span> vs ${a.year}`;
+      why = drivers(Fb, Fa);
+    }
+    return `<div class="item"><div class="nm">${esc(it.name)}</div><div class="un">${esc(it.unit)}</div>
+      <div class="pr">${money$(vb, it.dp)}</div><div class="ch">${ch}</div>${why ? `<div class="why">Why: ${why}</div>` : ""}</div>`;
+  }).join("");
+  // a monthly basket
+  const basket = r => ["rent", "groc", "heat"].reduce((s, k) => s + itemBase(ITEMS.find(i => i.k === k))*prod(itemFactors(ITEMS.find(i => i.k === k), r)), 0)
+                     + 100*itemBase(ITEMS[0])*prod(itemFactors(ITEMS[0], r));
+  const cols = H.slice(-8), last = cols.length - 1;
+  let h = `<thead><tr><th style="text-align:left">Current dollars</th>${cols.map(r => `<th>${r.year}</th>`).join("")}</tr></thead><tbody>`;
+  for (const it of ITEMS) h += `<tr><th>${esc(it.name)}</th>${cols.map((r, i) => `<td class="${i === last ? "cur" : ""}">${money$(itemBase(it)*prod(itemFactors(it, r)), it.dp)}</td>`).join("")}</tr>`;
+  h += `<tr class="tot"><th>Monthly basket: rent, groceries, heat and 100 L of gas</th>${cols.map((r, i) => `<td class="${i === last ? "cur" : ""}">${money$(basket(r), 0)}</td>`).join("")}</tr></tbody>`;
+  const bb = basket(b), ba = a ? basket(a) : null;
+  document.getElementById("col").innerHTML = `<div class="items">${cards}</div>
+    <section class="card"><h3 style="margin:0 0 4px">Prices by year</h3>
+      <p class="bnote" style="margin:0 0 10px">A household paying rent, feeding a family of four, heating its home and buying 100 litres of gas spends ${money$(bb, 0)} a month in ${b.year}${a ? `, ${fmtS((bb/ba - 1)*100, 1, "%")} vs ${a.year}` : ""}.</p>
+      <div class="tblwrap"><table class="bt">${h}</table></div></section>`;
+}
+
+/* stocks and housing */
+function tsxFactors(r){
+  const H0 = state.history[0], q = ratesOf(r), q0 = ratesOf(H0), g = 2.5, erp = 5;
+  const F = {"Nominal GDP": r.nomGDP/H0.nomGDP, "Profits and the business cycle": 1 + 0.025*r.gapPct,
+             "Corporate tax": (1 - r.x.b.tc/100)/(1 - 0.15), "Long-term interest rates": (q0.g10 + erp - g)/(q.g10 + erp - g),
+             "Quantitative easing": 1 + PAR.qeTsx*(r.bonds - PAR.bonds0)/100};
+  for (const [name, m] of shockParts(r, "tsx")) F[name] = (F[name] || 1)*m;
+  return F;
+}
+function homeFactors(r){
+  const H0 = state.history[0], q = ratesOf(r), q0 = ratesOf(H0);
+  const F = {"Incomes": r.nomGDP/H0.nomGDP, "Mortgage rates": Math.pow(mPay(q0.fixed5)/mPay(q.fixed5), 0.8), "The economy": 1 + 0.01*r.gapPct};
+  for (const [name, m] of shockParts(r, "home")) F[name] = (F[name] || 1)*m;
+  return F;
+}
+const TSX0 = 30000, HOME0 = 690000, INC0 = 105000;
+function buildAssets(){
+  const H = state.history, b = cur(), a = prevR();
+  const tsx = r => TSX0*prod(tsxFactors(r)), home = r => HOME0*prod(homeFactors(r));
+  const pay = r => 0.8*home(r)*mPay(ratesOf(r).fixed5);
+  const share = r => pay(r)/(INC0*(r.nomGDP/H[0].nomGDP)/12)*100;
+  const card = (title, sub, val, fmt, Fb, Fa, va, ser, extra) => `<section class="card"><h3>${title}</h3><p class="sub">${sub}</p>
+    <p class="big">${fmt(val)}</p>
+    <p class="bnote">${a ? `<span class="${val >= va ? "pos" : "neg"}" style="color:var(${val >= va ? "--pos" : "--neg"});font-weight:600">${fmtS((val/va - 1)*100, 1, "%")}</span> vs ${a.year}. ${drivers(Fb, Fa, 4) ? "Why: " + drivers(Fb, Fa, 4) : ""}` : "2026 baseline"}</p>
+    ${extra || ""}${yearChart(ser, {yLabel: "", fmtY: fmt, minSpan: ser[0].pts[0][1]*0.1, H: 220})}</section>`;
+  const tsxS = [{name: "TSX", color: "var(--c1)", pts: H.map(r => [r.year, tsx(r)])}];
+  const homeS = [{name: "Home price", color: "var(--c4)", pts: H.map(r => [r.year, home(r)])}];
+  const afford = `<p class="bnote">Mortgage on the average home (20% down, 5-year fixed at ${ratesOf(b).fixed5.toFixed(2)}%): <b>${money$(pay(b), 0)}</b> a month, <b>${share(b).toFixed(0)}%</b> of a typical household's income${a ? ` (${share(a).toFixed(0)}% in ${a.year})` : ""}.</p>`;
+  document.getElementById("assets").innerHTML = `<div class="twocol">
+    ${card("Stock market: S&P/TSX Composite", "A stock is worth its future profits in today's dollars. Profits grow with the economy; higher long-term rates shrink what future profits are worth today.",
+      tsx(b), v => Math.round(v).toLocaleString("en-CA"), tsxFactors(b), a ? tsxFactors(a) : null, a ? tsx(a) : null, tsxS)}
+    ${card("Average home price", "Buyers borrow what their income can carry. Lower mortgage rates and higher incomes let them bid more; a housing bust does the reverse.",
+      home(b), v => "$" + Math.round(v/1000).toLocaleString("en-CA") + "K", homeFactors(b), a ? homeFactors(a) : null, a ? home(a) : null, homeS, afford)}
+  </div>
+  <p class="foot" style="margin-top:14px;border:0;padding:0">Higher stock and home prices make households wealthier, and the wealth effect shifts AD. In this simulator, that effect comes in through the shock cards (a housing bust, a confidence surge), not through these prices.</p>`;
+}
+
+/* ============================================================
+   BUDGET TRACKER
+   ============================================================ */
+const SPEND_ROWS = [["defence","Defence","--c1"],["health","Health and social transfers","--c2"],["infra","Infrastructure","--c3"],
+  ["other","Other programs","--c6"],["seniors","Seniors and family benefits","--c4"],["ei","EI benefits","--c5",true],["interest","Debt interest","--c7",true]];
+const REV_ROWS = [["tp","Personal income tax","--r1"],["tc","Corporate income tax","--r2"],["gst","GST","--r3"],["tariff","Tariffs","--r4"],["other","Other revenue","--r5"]];
+
+/* Planned budgets: the books show a budget as soon as it is set; the economy feels it a year later.
+   Display only: revenue is estimated at the latest year's economy, with prices up 2% a year. */
+function projectBudget(b, base, k, Dprev){
+  const fP = base.P/100*Math.pow(1 + PAR.piT/100, k), Y = base.Y;
+  const spend = {defence: b.defence, health: b.health, infra: b.infra, other: b.other, seniors: b.seniors,
+                 ei: base.EI*fP, interest: base.iEff/100*(Dprev - base.direct)};
+  const rev = {tp: b.tp/100*PAR.pitB*Y*fP, tc: b.tc/100*PAR.citB*Y*fP, gst: b.gst/100*PAR.gstB*base.C*fP,
+               tariff: b.tariff/100*base.IM*fP, other: PAR.othR*Y*fP};
+  const totSpend = Object.values(spend).reduce((a, v) => a + v, 0), totRev = Object.values(rev).reduce((a, v) => a + v, 0);
+  const balance = totRev - totSpend, D = Dprev - balance, nomGDP = Y*fP;
+  const scale = base.Ystar/Y;
+  const cab = (rev.tp + rev.tc + rev.gst + rev.other)*scale + rev.tariff - (totSpend - spend.ei + PAR.ei0*fP);
+  return {year: base.year + k, planned: true, spend, rev, totSpend, totRev, balance, primary: balance + spend.interest, cab,
+          D, nomGDP, debtRatio: D/nomGDP, iEff: base.iEff};
+}
+function plannedYears(){
+  const base = cur();
+  const p1 = projectBudget(state.budgetEffect, base, 1, base.D);   // passed last year, runs next
+  const p2 = projectBudget(state.budgetNext, base, 2, p1.D);       // the sliders
+  return [p1, p2];
+}
+
+function buildBudget(){
+  const H = state.history, planned = plannedYears(), act = H.slice(-3), cols = act.concat(planned);
+  const pp = state.perPerson, k = pp ? 1e9/(PAR.pop*1e6) : 1;
+  const money = v => pp ? n0(v*k) : neg(v);
+  const curIdx = act.length - 1;
+  const cc = i => i === curIdx ? "cur" : (i > curIdx ? "plan" + (i === curIdx + 1 ? " plan1" : "") : "");
+  const td = (v, i) => `<td class="${cc(i)}">${v}</td>`;
+  const row = (label, f, cls, auto) => `<tr class="${cls||""}"><th>${label}${auto ? '<span class="auto">automatic</span>' : ""}</th>${cols.map((r, i) => td(f(r), i)).join("")}</tr>`;
+  let h = `<thead><tr><th style="text-align:left">${pp ? "$ per Canadian" : "$ billions"}</th>${cols.map((r, i) =>
+    `<th class="${i > curIdx ? cc(i) : ""}">${r.year}${r.planned ? '<br><span class="auto">planned</span>' : ""}</th>`).join("")}</tr></thead><tbody>`;
+  h += `<tr class="hd"><th colspan="${cols.length + 1}">Spending</th></tr>`;
+  for (const [key, lab, col, auto] of SPEND_ROWS) h += row(`<i class="swl" style="background:var(${col})"></i>${lab}`, r => money(r.spend[key]), "", auto);
+  h += row("Total spending", r => money(r.totSpend), "tot");
+  h += `<tr class="hd"><th colspan="${cols.length + 1}">Revenue</th></tr>`;
+  for (const [key, lab, col] of REV_ROWS) h += row(`<i class="swl" style="background:var(${col})"></i>${lab}`, r => money(r.rev[key]), "");
+  h += row("Total revenue", r => money(r.totRev), "tot");
+  h += `<tr class="hd"><th colspan="${cols.length + 1}">Balance and debt</th></tr>`;
+  const sg = v => `<span class="${v < 0 ? "neg" : "pos"}">${money(v)}</span>`;
+  h += row("Budget balance", r => sg(r.balance), "key");
+  h += row("Primary balance", r => sg(r.primary));
+  h += row("Cyclically adjusted balance", r => sg(r.cab));
+  h += row("Federal debt", r => money(r.D), "key");
+  h += row("Debt to GDP", r => (r.debtRatio*100).toFixed(1) + "%", "key");
+  h += row("Interest share of revenue", r => (r.spend.interest/r.totRev*100).toFixed(1) + "%");
+  h += row("Average rate on the debt", r => r.iEff.toFixed(2) + "%");
+  h += `</tbody>`;
+
+  // composition bars for the current year, and the debt path
+  const b = cur(), W = 440;
+  const bar = (items, y, total, label) => {
+    let x = 0, s = `<text x="0" y="${y - 6}" class="ax">${label}: ${money(total)}${pp ? "" : "B"}</text>`;
+    const max = Math.max(b.totSpend, b.totRev);
+    for (const [v, col, name] of items){
+      const w = v/max*W;
+      s += `<rect x="${x}" y="${y}" width="${Math.max(0, w - 1)}" height="26" fill="var(${col})"><title>${esc(name)}: ${money(v)}</title></rect>`;
+      x += w;
+    }
+    return s;
+  };
+  const sp = SPEND_ROWS.map(([key, lab, col]) => [b.spend[key], col, lab]);
+  const rv = REV_ROWS.map(([key, lab, col]) => [b.rev[key], col, lab]);
+  const bars = `<svg viewBox="-2 0 ${W + 4} 118" role="img" aria-label="Spending and revenue mix">${bar(sp, 20, b.totSpend, "Spending " + b.year)}${bar(rv, 82, b.totRev, "Revenue " + b.year)}</svg>`;
+  const dr = H.map(r => r.debtRatio*100).concat(planned.map(r => r.debtRatio*100));
+  const [dMin, dMax] = span(dr.concat([dr[0] - 3, dr[0] + 3]), 0.3, 6);
+  const debtChart = chart({xMin: H[0].year - 0.3, xMax: Math.max(H[0].year + 5, planned[1].year) + 0.3, yMin: dMin, yMax: dMax, H: 220, W: 440,
+    xLabel: "Year", yLabel: "%", fmtX: v => Number.isInteger(v) ? String(v) : "", fmtY: v => v.toFixed(0), nx: 5,
+    series: [{pts: H.map(r => [r.year, r.debtRatio*100]), color: "var(--p2)", width: 2.4},
+             {pts: [b].concat(planned).map(r => [r.year, r.debtRatio*100]), color: "var(--p2)", width: 1.8, dash: "4 4"}],
+    hlines: [{y: PAR.rpStart*100, color: "var(--neg)", dash: "3 4", width: 1.4, label: "Lenders add a risk premium above 50%", labelSide: "left"}],
+    points: H.map((r, k) => ({x: r.year, y: r.debtRatio*100, color: k === H.length - 1 ? "var(--p2)" : "var(--ink-3)", r: k === H.length - 1 ? 4.3 : 3}))
+              .concat(planned.map(r => ({x: r.year, y: r.debtRatio*100, color: "var(--p2)", r: 3, op: 0.55}))),
+    aria: "Debt to GDP path"});
+
+  document.getElementById("budget").innerHTML = `
+    <div class="btop"><h3 style="margin:0">Federal budget tracker</h3>
+      <div class="toggle2" style="margin:0;min-width:260px" role="group" aria-label="Units">
+        <button id="u-b" aria-pressed="${!pp}">$ billions</button><button id="u-p" aria-pressed="${pp}">$ per Canadian</button></div></div>
+    <div class="budget">
+      <div class="tblwrap"><table class="bt compact">${h}</table></div>
+      <div class="bviz"><div><p class="mini-title">Spending and revenue mix</p>${bars}</div><div><p class="mini-title">Federal debt to GDP (dashed: planned)</p>${debtChart}</div></div>
+    </div>`;
+  document.getElementById("u-b").onclick = () => { state.perPerson = false; buildBudget(); };
+  document.getElementById("u-p").onclick = () => { state.perPerson = true; buildBudget(); };
+}
+
+/* ============================================================
+   PATH TABLE AND SCORECARD
+   ============================================================ */
+function buildPath(){
+  const H = state.history;
+  const rows = H.map((r, k) => {
+    const shock = r.plan.shockId && r.plan.shockId !== "none" ? SHOCK[r.plan.shockId].name : (k === 0 ? "Baseline" : "");
+    const g = r.gapPct, inb = r.pi >= 1 && r.pi <= 3;
+    return `<tr class="${k === H.length - 1 && k > 0 ? "cur" : ""}"><th>${r.year}</th><td class="l">${esc(shock)}</td>
+      <td>${r.iPol.toFixed(2)}%${r.plan.mode === "auto" && k > 0 ? ' <span class="auto">auto</span>' : ""}</td><td>${r.rb.toFixed(2)}%</td>
+      <td>${n0(r.Y)}</td><td class="${g > 0.05 ? "pos" : g < -0.05 ? "neg" : ""}">${g.toFixed(1)}%</td>
+      <td class="${inb ? "" : "neg"}">${r.pi.toFixed(1)}%</td><td>${r.u.toFixed(1)}%</td><td>${r.E.toFixed(3)}</td><td>${n0(r.NX)}</td>
+      <td class="${r.balance < 0 ? "neg" : "pos"}">${neg(r.balance)}</td><td>${(r.debtRatio*100).toFixed(1)}%</td></tr>`;
+  }).join("");
+  const played = H.slice(1);
+  let score = "";
+  if (played.length){
+    const inBand = played.filter(r => r.pi >= 1 && r.pi <= 3).length;
+    const avgU = played.reduce((s, r) => s + r.u, 0)/played.length;
+    const dD = (H[H.length - 1].debtRatio - H[0].debtRatio)*100;
+    score = `<div class="score"><span>Inflation inside the 1 to 3% band: <b>${inBand} of ${played.length} years</b></span>
+      <span>Average unemployment: <b>${avgU.toFixed(1)}%</b> (natural rate ${PAR.un.toFixed(1)}%)</span>
+      <span>Debt to GDP since 2026: <b>${fmtS(dD, 1, " points")}</b></span></div>`;
+  }
+  document.getElementById("path").innerHTML = `<div class="tblwrap"><table class="path"><thead><tr>
+    <th style="text-align:left">Year</th><th style="text-align:left">Shock</th><th>Policy rate</th><th>Borrowing rate</th><th>Real GDP</th><th>Gap</th>
+    <th>Inflation</th><th>Unemp.</th><th>US$ per C$</th><th>Net exports</th><th>Balance ($B)</th><th>Debt / GDP</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>${score}`;
+}
+
+/* ============================================================
+   TILES
+   ============================================================ */
+function buildTiles(a, b){
+  const T = [
+    {l: "Real GDP", v: n0(b.Y) + "B", d: a ? b.Y - a.Y : null, dp: 0, suf: "B", good: 1, col: "var(--p2)"},
+    {l: "Output gap", v: b.gapPct.toFixed(1) + "%", d: a ? b.gapPct - a.gapPct : null, dp: 1, suf: " pts", good: 0,
+     col: Math.abs(b.gapPct) < 0.5 ? "var(--pos)" : "var(--neg)", note: Math.abs(b.gapPct) < 0.5 ? "close to potential" : (b.gapPct > 0 ? "inflationary gap" : "recessionary gap")},
+    {l: "Inflation", v: b.pi.toFixed(1) + "%", d: a ? b.pi - a.pi : null, dp: 1, suf: " pts", good: 0,
+     col: b.pi >= 1 && b.pi <= 3 ? "var(--pos)" : "var(--neg)", note: b.pi >= 1 && b.pi <= 3 ? "inside target band" : (b.pi > 3 ? "above target band" : "below target band")},
+    {l: "Unemployment", v: b.u.toFixed(1) + "%", d: a ? b.u - a.u : null, dp: 1, suf: " pts", good: -1, col: "var(--lras)"},
+    {l: "Policy rate", v: b.iPol.toFixed(2) + "%", d: a ? b.iPol - a.iPol : null, dp: 2, suf: " pts", good: 0, col: "var(--accent)"},
+    {l: "Exchange rate", v: b.E.toFixed(3), d: a ? b.E - a.E : null, dp: 3, suf: "", good: 0, col: "var(--accent)", note0: "US$ per C$"},
+    {l: "Budget balance", v: neg(b.balance) + "B", d: a ? b.balance - a.balance : null, dp: 1, suf: "B", good: 1, col: "var(--lras)"},
+    {l: "Debt to GDP", v: (b.debtRatio*100).toFixed(1) + "%", d: a ? (b.debtRatio - a.debtRatio)*100 : null, dp: 1, suf: " pts", good: -1, col: "var(--lras)"}
+  ];
+  return T.map(t => {
+    let cls = "", txt = t.note0 || "2026 baseline";
+    if (t.d != null){
+      txt = Math.abs(t.d) < 0.5*Math.pow(10, -t.dp) ? "no change" : fmtS(t.d, t.dp, t.suf) + " vs " + a.year;
+      if (t.good && Math.abs(t.d) >= 0.5*Math.pow(10, -t.dp)) cls = (t.d > 0) === (t.good > 0) ? "good" : "bad";
+    }
+    if (t.note) txt += " · " + t.note;
+    return `<div class="tile" style="--tile-col:${t.col}"><div class="tile-label">${t.l}</div><div class="tile-val">${t.v}</div><div class="tile-delta ${cls}">${txt}</div></div>`;
+  }).join("");
+}
+
+/* ============================================================
+   THE STORY
+   ============================================================ */
+const LEVER_WORDS = {defence: "defence", health: "health and social transfers", infra: "infrastructure", other: "other programs",
+  seniors: "seniors and family benefits", tp: "the personal income tax rate", tc: "the corporate tax rate", gst: "the GST", tariff: "tariffs"};
+
+function budgetChanges(now, before){
+  const out = [];
+  for (const k of SPEND_KEYS){ const d = now[k] - before[k]*1.02; if (Math.abs(d) >= 0.5) out.push(`${LEVER_WORDS[k]} ${d > 0 ? "up" : "down"} ${Math.abs(d).toFixed(0)}B`); }
+  for (const k of TAX_KEYS){ const d = now[k] - before[k]; if (Math.abs(d) >= 0.01) out.push(`${LEVER_WORDS[k]} ${before[k].toFixed(1)}% → ${now[k].toFixed(1)}%`); }
+  return out;
+}
+
+function buildStory(a, b){
+  if (!a){
+    return `<ol>
+      <li><span class="step-tag">Pick your poison</span>Choose a shock or event to hit the economy this year, or pick "no shock" if you think that's how the world works.</li>
+      <li><span class="step-tag">Pull the levers</span>Set fiscal and monetary policy on the left. The Bank of Canada's tools are under Monetary policy; the federal budget is under Fiscal policy.</li>
+      <li><span class="step-tag">Hit Run and live with the consequences</span>Watch your choices ripple through every tab monitoring the economy. Monetary policy works this year, but budgets move at the speed of Parliament: the budget you set now first hits the economy next year. Undo exists for practice; real finance ministers don't get one.</li></ol>`;
+  }
+  const steps = [];
+  const sid = b.plan.shockId;
+  if (sid && sid !== "none") steps.push(["Shock", `<strong>${esc(SHOCK[sid].name)}.</strong> ${esc(SHOCK[sid].desc)}`]);
+  const fading = b.plan.active.filter(s => s.start < b.t && Math.pow(SHOCK[s.id].rho ?? 0.5, b.t - s.start) > 0.1);
+  if (fading.length) steps.push(["Still fading", listy(fading.map(s => `${SHOCK[s.id].name} (${b.year - (yr(s.start))} year${b.t - s.start > 1 ? "s" : ""} ago)`)) + " still weigh" + (fading.length > 1 ? "" : "s") + " on the economy, but less each year."]);
+
+  const ch = budgetChanges(b.plan.budget, a.plan.budget);
+  steps.push(["Fiscal policy", ch.length
+    ? `The ${b.year} budget, passed last year, took effect: ${listy(ch)}.`
+    : `The ${b.year} budget only grew with inflation, so discretionary fiscal policy did not change. Automatic stabilizers still worked: tax revenue and EI respond to the economy on their own.`]);
+
+  const di = b.iPol - a.iPol;
+  const stance = b.iPol < b.iN - 0.24 ? "below the neutral rate of " + b.iN.toFixed(2) + "%, so monetary policy is stimulating spending"
+               : b.iPol > b.iN + 0.24 ? "above the neutral rate of " + b.iN.toFixed(2) + "%, so monetary policy is holding spending back"
+               : "close to the neutral rate of " + b.iN.toFixed(2) + "%, so monetary policy is roughly neutral";
+  let mon = `${b.plan.mode === "auto" ? "On autopilot, the Bank" : "The Bank"} ${Math.abs(di) < 0.01 ? "held its rate at" : (di > 0 ? "raised its rate to" : "cut its rate to")} ${num(b.iPol, 2, "%")}, putting the average borrowing rate at ${num(b.rb, 2, "%")}. That is ${stance}.`;
+  const om = b.bs.omo;
+  mon += ` To hold that rate it ${Math.abs(om) < 0.5 ? "barely needed to trade T-bills" : (om > 0 ? `bought $${n0(om)}B of T-bills` : `sold $${n0(-om)}B of T-bills`)} (open market operations), and the monetary base ${b.bs.MB > a.bs.MB + 0.5 ? "rose to" : b.bs.MB < a.bs.MB - 0.5 ? "fell to" : "held at"} $${n0(b.bs.MB)}B.`;
+  if (Math.abs(b.qe) >= 0.5) mon += ` It ${b.qe > 0 ? "bought" : "sold"} $${n0(Math.abs(b.qe))}B of long-term assets (${b.qe > 0 ? "quantitative easing" : "quantitative tightening"}), ${b.qe > 0 ? "pulling" : "pushing"} longer-term rates ${b.qe > 0 ? "down" : "up"} and ${b.qe > 0 ? "lifting" : "weighing on"} stock prices.`;
+  if (Math.abs(b.fxi) >= 0.5) mon += ` It ${b.fxi > 0 ? "bought" : "sold"} $${n0(Math.abs(b.fxi))}B of Canadian dollars in the forex market, ${b.fxi > 0 ? "spending" : "adding to"} its US dollar reserves (now US$${n0(b.fxUS)}B).`;
+  if (b.directBuy >= 0.5) mon += ` It bought ${(b.directPct || 0).toFixed(0)}% of the deficit ($${n0(b.directBuy)}B) straight from Ottawa, printing money to fund it. People now expect ${b.piE.toFixed(1)}% inflation.`;
+  if (b.bs.tbOut) mon += ` It ran out of T-bills to sell, so the extra money piled up as bank reserves.`;
+  if (b.RP > 0.01) mon += ` Lenders now add a ${b.RP.toFixed(2)} point risk premium to every rate, because federal debt is above 50% of GDP.`;
+  if (b.iN - a.iN > 0.24 && b.balance < a.balance) mon += ` Bigger deficits helped push the neutral rate up: government borrowing soaks up saving that would otherwise fund private investment (crowding out).`;
+  steps.push(["Money market", mon]);
+
+  const dE = b.E - a.E;
+  if (Math.abs(dE) > 0.0005){
+    const why = [];
+    const dGap = (b.rb - PAR.rw - b.x.comps.rw) - (a.rb - PAR.rw - a.x.comps.rw);
+    if (Math.abs(dGap) > 0.01) why.push(`Canadian rates ${dGap > 0 ? "rose" : "fell"} relative to world rates, so ${dGap > 0 ? "more" : "less"} money flowed into Canada`);
+    if (Math.abs(b.x.comps.X - a.x.comps.X) > 1) why.push(`foreign demand for our exports ${b.x.comps.X > a.x.comps.X ? "rose" : "fell"}`);
+    if (Math.abs(b.tariff - a.tariff) > 0.01) why.push(`tariffs changed what we buy and sell abroad`);
+    steps.push(["Foreign exchange", `${why.length ? listy(why).replace(/^./, c => c.toUpperCase()) + ". " : ""}The dollar ${dE > 0 ? "appreciated" : "depreciated"} to ${num(b.E, 3)} US$, and net exports moved ${mv(b.NX - a.NX, 0, "B")} to ${num(b.NX, 0, "B")}.`]);
+  }
+
+  const parts = [];
+  if (Math.abs(b.C - a.C) > 0.5) parts.push(`consumption ${mv(b.C - a.C, 0, "B")}`);
+  if (Math.abs(b.I - a.I) > 0.5) parts.push(`investment ${mv(b.I - a.I, 0, "B")}`);
+  if (Math.abs(b.G - a.G) > 0.5) parts.push(`government purchases ${mv(b.G - a.G, 0, "B")}`);
+  if (Math.abs(b.NX - a.NX) > 0.5) parts.push(`net exports ${mv(b.NX - a.NX, 0, "B")}`);
+  if (parts.length) steps.push(["Spending", `In 2026 dollars: ${listy(parts)}. The multiplier spreads these changes through the economy.`]);
+
+  let sr = "";
+  if (a.gapPct > 0.3) sr = `Last year's inflationary gap pushed wages up, so SRAS shifted left. `;
+  else if (a.gapPct < -0.3) sr = `Last year's recessionary gap held wages down, so SRAS shifted right relative to trend. `;
+  if (Math.abs(b.x.cost) > 0.05) sr += `A ${b.x.cost > 0 ? "jump" : "drop"} in costs ${b.x.cost > 0 ? "pushed SRAS left (a negative supply shock)" : "pulled SRAS right (a positive supply shock)"}. `;
+  if (Math.abs(b.Ystar - a.Ystar) > 1) sr += `Potential output ${b.Ystar > a.Ystar ? "rose" : "fell"} to ${num(b.Ystar, 0, "B")}, shifting LRAS. `;
+  const st = b.gapPct > 0.05 ? "above" : b.gapPct < -0.05 ? "below" : "right at";
+  steps.push(["Output and prices", `${sr}Real GDP is ${num(b.Y, 0, "B")}, ${num(Math.abs(b.gapPct), 1, "%")} ${st} potential, and inflation is ${num(b.pi, 1, "%")}.`]);
+  steps.push(["Jobs", `Unemployment ${Math.abs(b.u - a.u) < 0.05 ? "held at" : (b.u > a.u ? "rose to" : "fell to")} ${num(b.u, 1, "%")}, against a natural rate of ${PAR.un.toFixed(1)}%.`]);
+
+  const auto = (b.rev.tp + b.rev.tc + b.rev.gst + b.rev.other) - (a.rev.tp + a.rev.tc + a.rev.gst + a.rev.other)*1.02;
+  let bud = `The deficit is ${num(-b.balance, 1, "B")} (${b.balance >= a.balance ? "smaller" : "larger"} than last year's ${neg(-a.balance)}B) and debt is ${num(b.debtRatio*100, 1, "%")} of GDP.`;
+  if (Math.abs(b.spend.interest - a.spend.interest) > 1) bud += ` Debt interest ${b.spend.interest > a.spend.interest ? "rose" : "fell"} to ${neg(b.spend.interest)}B.`;
+  if (Math.abs(b.gapPct) > 0.3) bud += ` The cyclically adjusted balance is ${neg(b.cab)}B: the gap is ${b.gapPct < 0 ? "making the deficit look worse" : "flattering the budget"} by about ${Math.abs(b.cab - b.balance).toFixed(0)}B.`;
+  steps.push(["Budget", bud]);
+
+  const bits = [`real GDP ${mv((b.Y/a.Y - 1)*100, 1, "%")}`, `inflation ${num(b.pi, 1, "%")}`, `unemployment ${num(b.u, 1, "%")}`];
+  let outc = `<strong>Bottom line for ${b.year}:</strong> ${listy(bits)}.`;
+  if (sid === "supply" || (b.x.cost > 1 && b.gapPct < 0)) outc += ` <em>A supply shock is a dilemma:</em> raising rates fights inflation but deepens the slump, while cutting rates helps jobs but adds to inflation.`;
+  return `<ol>${steps.map(s => `<li><span class="step-tag">${esc(s[0])}</span>${s[1]}</li>`).join("")}</ol><p class="outcome">${outc}</p>`;
+}
+
+/* ============================================================
+   CONTROLS AND RENDER
+   ============================================================ */
+/* Dollar-amount inputs have no hard cap: dragging a slider to its end widens its range.
+   Rates (taxes, the share of the deficit bought) keep their fixed range. */
+function stretch(el, L){
+  if (L.grp === "tax" || L.rate) return;
+  const v = parseFloat(el.value), lo = parseFloat(el.min), hi = parseFloat(el.max), st = parseFloat(el.step);
+  const R = ui.range[L.k] = ui.range[L.k] || {};
+  if (v >= hi - st/2) R.max = Math.ceil(hi*1.5/10)*10;
+  if (lo < 0 && v <= lo + st/2) R.min = Math.floor(lo*1.5/10)*10;
+}
+function applyRange(el, L, v){
+  if (L.grp === "tax" || L.rate){ el.min = L.min; el.max = L.max; return; }
+  const R = ui.range[L.k] || {};
+  el.max = Math.max(L.max, R.max || 0, Math.ceil(v*1.1/10)*10);
+  el.min = Math.min(L.min, R.min ?? 0, Math.floor(v*1.1/10)*10);
+}
+function buildLevers(){
+  document.getElementById("grp-mon").innerHTML = MON_LEVERS.map(L => `<div class="lever"><div class="lever-top"><span class="lever-name">${esc(L.name)}</span>
+      <span class="lever-vals"><span class="v1" id="v1-${L.k}"></span><span class="vsep">→</span><span class="v2" id="v2-${L.k}"></span></span></div>
+      <input type="range" id="sl-${L.k}" min="${L.min}" max="${L.max}" step="${L.step}" aria-label="${esc(L.name)}">
+      <div class="lever-tag">${esc(L.tag)}</div></div>`).join("");
+  for (const L of MON_LEVERS)
+    document.getElementById("sl-" + L.k).addEventListener("input", e => { stretch(e.target, L); state.mon[L.k] = parseFloat(e.target.value); syncControls(); });
+  const html = {spend: "", tax: ""};
+  for (const L of LEVERS){
+    html[L.grp] += `<div class="lever"><div class="lever-top"><span class="lever-name">${esc(L.name)}</span>
+      <span class="lever-vals"><span class="v1" id="v1-${L.k}"></span><span class="vsep">→</span><span class="v2" id="v2-${L.k}"></span></span></div>
+      <input type="range" id="sl-${L.k}" min="${L.min}" max="${L.max}" step="${L.step}" aria-label="${esc(L.name)}">
+      ${L.tag ? `<div class="lever-tag">${esc(L.tag)}</div>` : ""}</div>`;
+  }
+  document.getElementById("grp-spend").innerHTML = html.spend;
+  document.getElementById("grp-tax").innerHTML = html.tax;
+  for (const L of LEVERS){
+    document.getElementById("sl-" + L.k).addEventListener("input", e => { stretch(e.target, L); state.budgetNext[L.k] = parseFloat(e.target.value); syncControls(); });
+  }
+}
+
+function lockIfView(){
+  if (!VIEW) return;
+  document.querySelectorAll(".rail input, #shock").forEach(e => { e.disabled = true; });
+}
+function syncControls(){
+  const t = planT(), y = yr(t), b = cur();
+  const [p1, p2] = plannedYears();
+  const sgn = v => `<b class="${v < 0 ? "neg" : "pos"}">${neg(v)}B</b>`;
+  document.getElementById("planbox").innerHTML =
+    `Planned ${p2.year} balance: ${sgn(p2.balance)} <span style="color:var(--ink-3)">(${p1.year}: ${neg(p1.balance)}B)</span><br>
+     Debt by ${p2.year}: <b>${n0(p2.D)}B</b>, ${(p2.debtRatio*100).toFixed(1)}% of GDP
+     <small>Estimated at ${b.year}'s economy. The actual balance will differ as the economy moves.</small>`;
+  buildBudget();
+  document.getElementById("yearhead").textContent = "Planning " + y;
+  document.getElementById("yearsub").textContent = t === 1 ? "starting from 2026" : "last run " + b.year;
+  document.getElementById("whenrun").textContent = "Round " + t;
+  document.getElementById("whenmon").textContent = "for " + y;
+  document.getElementById("whenfis").textContent = "for " + yr(t + 1);
+  document.getElementById("lagnote").innerHTML = `<strong>On the books now, in the economy a year later (fiscal lag).</strong> The sliders set the ${yr(t + 1)} budget, in orange; its deficit shows below and is added to debt right away. ${y} runs on the budget passed last year, in blue. Spending is indexed to 2% inflation by default.`;
+  document.getElementById("run").textContent = "Run " + y;
+  document.getElementById("undo").disabled = state.history.length < 2;
+  document.getElementById("reset").disabled = state.history.length < 2;
+  document.getElementById("shock").value = state.shockId;
+  document.getElementById("shockdesc").textContent = SHOCK[state.shockId].desc;
+  const fading = state.active.filter(s => Math.pow(SHOCK[s.id].rho ?? 0.5, t - s.start) > 0.1 || SHOCK[s.id].ystarPerm);
+  document.getElementById("fading").textContent = fading.length ? "Still in play from earlier years: " + listy(fading.map(s => SHOCK[s.id].name)) + "." : "";
+
+  // monetary
+  const sl = document.getElementById("sl-i");
+  sl.value = state.iPlan;
+  document.getElementById("v1-i").textContent = b.iPol.toFixed(2) + "%";
+  document.getElementById("v2-i").textContent = state.iPlan.toFixed(2) + "%";
+  for (const L of MON_LEVERS){
+    const el = document.getElementById("sl-" + L.k);
+    applyRange(el, L, state.mon[L.k]);
+    el.value = state.mon[L.k];
+    const last = L.k === "qe" ? L.fmt(b.qe) : L.k === "fxi" ? L.fmt(b.fxi) : L.fmt(b.directPct || 0) + (b.directBuy >= 0.5 ? ` ($${n0(b.directBuy)}B)` : "");
+    document.getElementById("v1-" + L.k).textContent = b.year + ": " + last;
+    document.getElementById("v2-" + L.k).textContent = y + ": " + L.fmt(state.mon[L.k]);
+  }
+  const om = b.bs.omo;
+  document.getElementById("omobox").innerHTML = `<b>Open market operations, ${b.year}:</b> to hold the rate at ${b.iPol.toFixed(2)}%, the Bank
+    ${Math.abs(om) < 0.5 ? "barely traded T-bills" : (om > 0 ? `bought <b>$${n0(om)}B</b> of T-bills` : `sold <b>$${n0(-om)}B</b> of T-bills`)}${b.bs.tbOut ? " (all it had left)" : ""}.
+    Monetary base <b>$${n0(b.bs.MB)}B</b>, money supply <b>$${n0(b.Ms)}B</b>.
+    <small>The Bank sets the rate; T-bill trades supply exactly the money people want to hold at that rate. See the balance sheet under The big picture.</small>`;
+
+  // fiscal
+  for (const L of LEVERS){
+    const el = document.getElementById("sl-" + L.k);
+    applyRange(el, L, state.budgetNext[L.k]);
+    el.value = state.budgetNext[L.k];
+    document.getElementById("v1-" + L.k).textContent = y + ": " + L.fmt(state.budgetEffect[L.k]);
+    document.getElementById("v2-" + L.k).textContent = yr(t + 1) + ": " + L.fmt(state.budgetNext[L.k]);
+  }
+}
+
+function render(){
+  const b = cur(), a = prevR();
+  document.getElementById("leg1").textContent = a ? String(a.year) : "Last year";
+  document.getElementById("leg2").textContent = String(b.year);
+  document.getElementById("tiles").innerHTML = buildTiles(a, b);
+  document.getElementById("storysum").textContent = a ? "What happened in " + b.year : "How this works";
+  document.getElementById("story").innerHTML = buildStory(a, b);
+  renderCards(document.getElementById("charts-mkt"), marketCharts(a, b));
+  renderCards(document.getElementById("charts-out"), outputCharts(a, b));
+  renderCards(document.getElementById("bswrap"), bsCards(a, b));
+  buildPath();
+  buildCol(); buildRates(); buildAssets();
+  lockIfView();
+  document.getElementById("foot").innerHTML = `How the model works. Each year the Bank sets the overnight rate; the prime borrowing rate is 2.2 points higher, plus a risk premium once federal debt passes 50% of GDP.
+    Investment and consumption respond to the real borrowing rate. Capital flows respond to Canadian rates against world rates, which moves the dollar and net exports.
+    AD comes from the income–expenditure model with a 0.5 MPC, income taxes and imports. SRAS sits at the price level people expect (expected inflation is mostly anchored at 2%); output above potential pushes prices up, more and more steeply as the economy nears capacity.
+    Okun's law links the output gap to unemployment (natural rate ${PAR.un}%). The neutral rate is the rate at which loanable funds clear with output at potential.
+    Budgets passed in one year take effect the next; EI and tax revenue respond automatically. Starting values follow Budget 2026: revenue 540B, program spending 543B, debt 1,366B.
+    Real figures are in 2026 dollars; the budget tracker is in current dollars. Potential output grows only through infrastructure and shocks.`;
+  syncControls();
+}
+
+/* ============================================================
+   WIRE UP
+   ============================================================ */
+function runNext(quiet){
+  const t = planT(), prev = cur();
+  const active = state.shockId !== "none" ? state.active.concat([{id: state.shockId, start: t}]) : state.active.slice();
+  const plan = {budget: Object.assign({}, state.budgetEffect), mode: state.mode, i: state.iPlan, active, shockId: state.shockId, mon: Object.assign({}, state.mon)};
+  const r = runYear(prev, plan, t);
+  state.undo.push({budgetEffect: state.budgetEffect, budgetNext: Object.assign({}, state.budgetNext), active: state.active,
+                   shockId: state.shockId, iPlan: state.iPlan, mode: state.mode, mon: Object.assign({}, state.mon)});
+  state.history.push(r);
+  state.active = active;
+  state.budgetEffect = Object.assign({}, state.budgetNext);
+  state.budgetNext = indexBudget(state.budgetNext, 1.02);
+  state.shockId = "none";
+  state.iPlan = r.iPol;
+  state.mon = {qe: 0, fxi: 0, directPct: 0};   // one-off operations: they reset each year
+  if (!quiet) render();
+}
+function undo(){
+  if (state.history.length < 2) return;
+  state.history.pop();
+  Object.assign(state, state.undo.pop());
+  render();
+}
+
+document.getElementById("shock").innerHTML = SHOCKS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+document.getElementById("shock").addEventListener("change", e => { state.shockId = e.target.value; syncControls(); });
+document.getElementById("run").addEventListener("click", runNext);
+document.getElementById("undo").addEventListener("click", undo);
+document.getElementById("reset").addEventListener("click", () => { freshState(); render(); });
+document.getElementById("sl-i").addEventListener("input", e => { state.iPlan = parseFloat(e.target.value); syncControls(); });
+document.getElementById("keepbudget").addEventListener("click", () => { state.budgetNext = indexBudget(state.budgetEffect, 1.02); syncControls(); });
+
+const ui = {left: "mon", right: "out", range: {}};
+const RTABS = ["out", "mkt", "col", "rates", "assets"];
+function showTabs(){
+  for (const k of ["mon", "fis"]){
+    document.getElementById("tab-" + k).setAttribute("aria-selected", ui.left === k);
+    document.getElementById("pane-" + k).hidden = ui.left !== k;
+  }
+  for (const k of RTABS){
+    document.getElementById("tab-" + k).setAttribute("aria-selected", ui.right === k);
+    document.getElementById("pane-" + k).hidden = ui.right !== k;
+  }
+}
+for (const k of ["mon", "fis"]) document.getElementById("tab-" + k).addEventListener("click", () => { ui.left = k; showTabs(); });
+for (const k of RTABS) document.getElementById("tab-" + k).addEventListener("click", () => { ui.right = k; showTabs(); });
+
+/* ============================================================
+   SHARING THE CLASS GAME: a view-only copy carried in the link
+   ============================================================ */
+const B_KEYS = SPEND_KEYS.concat(TAX_KEYS);
+const toArr = b => B_KEYS.map(k => Math.round(b[k]*10)/10);
+const toBudget = a => Object.fromEntries(B_KEYS.map((k, i) => [k, a[i]]));
+function encodeGame(){
+  const y = state.history.slice(1).map(r => {
+    const m = r.plan.mon || {};
+    return [SHOCKS.findIndex(s => s.id === (r.plan.shockId || "none")), r.plan.i, m.qe || 0, m.fxi || 0, m.directPct || 0].concat(toArr(r.plan.budget));
+  });
+  const json = JSON.stringify({v: 1, y, n: toArr(state.budgetEffect)});
+  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeGame(s){
+  const b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(decodeURIComponent(escape(atob(b64 + "===".slice((b64.length + 3) % 4)))));
+}
+function loadGame(g){
+  freshState();
+  g.y.forEach((e, k) => {
+    state.shockId = (SHOCKS[e[0]] || SHOCKS[0]).id;
+    state.iPlan = e[1];
+    state.mon = {qe: e[2], fxi: e[3], directPct: e[4]};
+    state.budgetEffect = toBudget(e.slice(5, 14));
+    state.budgetNext = toBudget(k + 1 < g.y.length ? g.y[k + 1].slice(5, 14) : g.n);
+    runNext(true);
+  });
+}
+function savedBase(){ try { return localStorage.getItem("policyLabBase") || ""; } catch (e) { return ""; } }
+function baseUrl(){
+  const typed = document.getElementById("baseurl").value.trim();
+  if (typed) return typed.split("#")[0];
+  return location.protocol.indexOf("http") === 0 ? location.href.split("#")[0] : "";
+}
+function drawShare(){
+  const base = baseUrl(), box = document.getElementById("qrsvg");
+  const n = state.history.length - 1;
+  document.getElementById("sharenote").textContent = n ? `View-only copy of the game through ${cur().year} (${n} year${n > 1 ? "s" : ""} run).` : "No years run yet: students will see the 2026 starting point.";
+  if (!base){ box.textContent = "Paste the D2L address of the simulator file below to make the QR code."; return ""; }
+  const link = base + "#g=" + encodeGame();
+  try {
+    const qr = qrcode(0, "L"); qr.addData(link); qr.make();
+    box.innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+  } catch (e){ box.textContent = "The game is too long for one QR code. Use Copy link instead."; }
+  return link;
+}
+document.getElementById("share").addEventListener("click", () => {
+  const inp = document.getElementById("baseurl");
+  if (!inp.value) inp.value = savedBase();
+  document.getElementById("sharebox").hidden = false;
+  drawShare();
+});
+document.getElementById("baseurl").addEventListener("input", e => { try { localStorage.setItem("policyLabBase", e.target.value.trim()); } catch (err) {} drawShare(); });
+document.getElementById("closeshare").addEventListener("click", () => { document.getElementById("sharebox").hidden = true; });
+document.getElementById("sharebox").addEventListener("click", e => { if (e.target.id === "sharebox") e.target.hidden = true; });
+document.getElementById("copylink").addEventListener("click", async () => {
+  const link = drawShare(); if (!link) return;
+  const btn = document.getElementById("copylink");
+  try { await navigator.clipboard.writeText(link); btn.textContent = "Copied"; } catch (e) { prompt("Copy this link:", link); }
+  setTimeout(() => { btn.textContent = "Copy link"; }, 1500);
+});
+window.addEventListener("hashchange", () => location.reload());
+
+freshState();
+buildLevers();
+if (VIEW){
+  document.body.classList.add("viewonly");
+  let ok = true;
+  try { loadGame(decodeGame(location.hash.slice(3))); } catch (e) { ok = false; freshState(); }
+  const vb = document.getElementById("viewbanner");
+  vb.hidden = false;
+  vb.innerHTML = ok
+    ? `<b>View-only copy of the class game</b>, through ${cur().year}. Browse every tab; the policy controls are locked. Scan the new QR code after each round to see the latest year.`
+    : `<b>This game link didn't load.</b> Ask your instructor for a fresh QR code.`;
+}
+render();
+showTabs();
+lockIfView();
+
+</script>
+</body>
+</html>
